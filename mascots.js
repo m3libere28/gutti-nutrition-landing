@@ -26,7 +26,7 @@ export function initMascots() {
     for (const img of images) {
         const still = img.getAttribute('src');
         const parent = img.closest('a,button');
-        const hover = img.closest('.tile,button') || img;
+        const hover = img.closest('.tile,.topic,.next-story,button') || img;
         let timer;
         let failed = false;
 
@@ -39,7 +39,7 @@ export function initMascots() {
         function play() {
             if (!enabled || document.hidden || failed) return;
             clearTimeout(timer);
-            const small = img.closest('.tile,.meet-guttie,.opening-mark') && img.clientWidth <= 300;
+            const small = img.closest('.tile,.mini-scene,.next-story,.meet-guttie,.opening-mark') && img.clientWidth <= 300;
             const url = 'assets/motion/' + img.dataset.motion + (small ? '-small' : '') + '.webp';
             if (img.getAttribute('src') !== url) {
                 img.setAttribute('src', url);

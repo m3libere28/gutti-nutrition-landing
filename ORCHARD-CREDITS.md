@@ -20,3 +20,5 @@ These photographs were sourced under the [Unsplash License](https://unsplash.com
 The new Guttie pose, produce, pasta and gel lettering were rendered in Blender. An editable Unreal Engine pantry scene is supplied with the design handoff. The web build uses transparent renders, animated WebP and inline SVG. Small effects use synthesized audio after a visitor turns on Guttie sounds. The narrated introduction retains its separately activated synthetic character voices.
 
 The 16 share images in `public/assets/share` are 1200 by 630 pixels. They pair each page with its own heading and a Guttie. Update the image and Open Graph fields together if a page is retitled.
+
+The café, garden, running track, maternity rainbow and music studio were built in Blender for Guttie Nutrition. Each 2560 × 1280 scene in `assets/scenes` includes the shadow of the corresponding character. Keep the matching transparent portrait and motion loop aligned with that shadow. The small scene images on the homepage are crops of these same renders.

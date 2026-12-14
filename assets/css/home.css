@@ -1,6 +1,6 @@
 .intro { position:relative; isolation:isolate; overflow:clip; }
 .layout { display:grid; grid-template-columns:1fr 1.04fr; align-items:center; width:min(1240px,100% - var(--gutter)*2); margin:auto; padding:clamp(36px,3vw,56px) 0 clamp(62px,5.4vw,86px); }
-.intro h1 { font:600 clamp(3.2rem,7.24vw,6.65rem)/.965 var(--display); letter-spacing:-.048em; }
+.intro h1 { font:600 clamp(3.2rem,7.24vw,6.65rem)/1.005 var(--display); letter-spacing:-.034em; }
 .intro h1 em { font-weight:510; }
 .intro-deck { font-size:clamp(1.05rem,1.35vw,1.25rem); max-width:42ch; line-height:1.55; margin:17px 0 26px; text-wrap:pretty; }
 .intro .actions a { display:inline-flex; gap:12px; align-items:center; font-size:1.035rem; }
@@ -136,9 +136,9 @@
 .profile .coach figcaption { font: 700 1rem/1.6 var(--font-body); margin-top: 22px; }
 .profile figcaption { text-align:center; font:italic 1.2rem Georgia,serif; margin-top:12px; }
 .topics { background:#ffe2cc; }
-.topic { display:flex; gap:24px; align-items:center; text-decoration:none; padding:24px 0; border-top:1px solid var(--line); }
+.topic { display:flex; gap:20px; align-items:center; text-decoration:none; padding:14px 0; border-top:1px solid var(--line); }
 .topic strong { font:400 clamp(1.45rem,2.1vw,1.9rem)/1.16 var(--display); letter-spacing:-.02em; }
-.topic span:last-child { margin-left:auto; }
+.topic > span:last-child { margin-left:auto; }
 .topic:hover strong { text-decoration:underline 1px; }
 @media (max-width:760px) {
     .profile,.events-grid { grid-template-columns:100%; }
@@ -146,7 +146,7 @@
     .events-calendar { padding:16px 10px; }
     .events-calendar-weekdays { font-size:.71rem; }
     .events-day { min-height:38px; }
-    .topic { gap:14px; }
+    .topic { gap:12px; }
 }
 .events-day[aria-current] { text-decoration: underline 2px; text-underline-offset:4px; }
 
@@ -165,7 +165,7 @@
 .crew span { margin-top:-20px; }
 .topic { border-color:#795b2655; }
 .topic strong { font-weight:540; }
-.topic span:last-child { font-size:1.32rem; }
+.topic > span:last-child { font-size:1.32rem; }
 .topic:hover span:last-child { transform:rotate(24deg); }
 .byline { display:inline-flex; align-items:center; gap:15px; font-size:1rem; }
 .byline img { border-radius:50%; object-fit:cover; width:64px; height:64px; }
@@ -178,4 +178,55 @@
     .topics .crew { width:min(245px,100%); margin:auto; }
     .topics .replay-opening { margin-inline:auto; display:block; }
     .intro-deck { max-width:39ch; }
+}
+
+.mini-scene {
+    position:relative;
+    flex:none;
+    width:clamp(78px,7vw,104px);
+    border-radius:50%;
+    overflow:hidden;
+    box-shadow:0 3px 4px #60310714;
+}
+.mini-scene img { display:block; height:auto; width:100%; }
+.mini-scene [data-motion] {
+    position:absolute;
+    width:72.464%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+.topics .topic { align-items:center; }
+.topic strong { line-height:1.13; }
+@media (min-width:761px) {
+    .home .library {
+        grid-template-columns:1.02fr 1fr;
+        gap:28px clamp(36px,4.2vw,70px);
+    }
+    .shelf .guide-card:first-child { grid-row:span 2; }
+    .shelf .guide-card:first-child .tile { aspect-ratio:1.7; }
+    .shelf .guide-card:first-child .tile img { width:43%; }
+    .shelf .guide-card:first-child h3 { font-size:clamp(2rem,3.35vw,3.25rem); }
+    .shelf .guide-card + .guide-card {
+        display:grid;
+        grid-template-columns:38% 1fr;
+        grid-template-rows:auto auto 1fr;
+        column-gap:clamp(16px,2vw,30px);
+        align-content:start;
+    }
+    .shelf .guide-card:last-child { padding-top:28px; border-top:1px solid var(--line); }
+    .shelf .guide-card + .guide-card .cover { grid-row:span 3; align-self:start; margin-bottom:0; }
+    .shelf .guide-card + .guide-card .tile { aspect-ratio:.96; }
+    .shelf .guide-card + .guide-card .tile img { width:66%; }
+    .shelf .guide-card + .guide-card small { margin-top:0; }
+    .shelf .guide-card + .guide-card h3 { font-size:clamp(1.48rem,2.1vw,2rem); margin:0; }
+    .shelf .guide-card + .guide-card p { line-height:1.5; }
+}
+@media (min-width:761px) and (max-width:1024px) {
+    .shelf .guide-card + .guide-card p { display:none; }
+    .shelf .guide-card + .guide-card .tile { aspect-ratio:.76; }
+}
+@media (max-width:420px) {
+    .mini-scene { width:62px; }
+    .topic strong { font-size:1.28rem; }
 }
