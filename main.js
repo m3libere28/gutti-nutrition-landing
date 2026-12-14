@@ -28,17 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     renameFreeEnergyAuditToFreeNutritionQuiz();
 
-    const redirectMailtoLinks = () => {
-        const mailtoLinks = document.querySelectorAll('a[href^="mailto:"]');
-        mailtoLinks.forEach((link) => {
-            link.setAttribute('href', PRACTICE_BETTER_BOOKINGS_URL);
-            if (!link.getAttribute('target')) {
-                link.setAttribute('target', '_blank');
-                link.setAttribute('rel', 'noopener noreferrer');
-            }
-        });
-    };
-    redirectMailtoLinks();
+    // Preserve real mailto: links so visitors can contact Guttie directly.
 
     const updateFooterLinks = () => {
         const footer = document.querySelector('footer');
@@ -51,12 +41,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const isClientPortal = text === 'client portal' || href === 'https://my.practicebetter.io/' || href === 'https://my.practicebetter.io';
             if (isClientPortal) {
-                link.setAttribute('href', PRACTICE_BETTER_BOOKINGS_URL);
+                link.setAttribute('href', 'https://my.practicebetter.io/');
                 link.setAttribute('target', '_blank');
                 link.setAttribute('rel', 'noopener noreferrer');
                 const aria = link.getAttribute('aria-label');
                 if (aria && aria.toLowerCase().includes('client portal')) {
-                    link.setAttribute('aria-label', 'Book an appointment (Practice Better)');
+                    link.setAttribute('aria-label', 'Open Practice Better client portal');
                 }
             }
 
