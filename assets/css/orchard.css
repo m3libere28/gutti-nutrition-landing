@@ -95,11 +95,12 @@ body:has(.archive) #details { background:#e4efda; }
 .effects[aria-pressed=true] span { background:var(--citrus); }
 .sign-off { position:relative; font:620 min(11.45vw,151px)/1 var(--display); text-align:center; letter-spacing:-.073em; padding-top:.77em; padding-bottom:.3em; white-space:nowrap; }
 .sign-off em { color:var(--citrus); font-weight:490; }
-.sign-off img { position:absolute; width:1.52em; height:auto; left:18%; bottom:.76em; filter:drop-shadow(0 5px 3px #011b1880); }
+/* Keep the seated character centered on the u as the wordmark scales. */
+.sign-off img { position:absolute; width:1.52em; height:auto; left:calc(50% - 1.87em); transform:translateX(-50%); bottom:.475em; filter:drop-shadow(0 5px 3px #011b1880); }
 footer .foot-grid { padding-bottom:0; }
 @media(max-width:760px) {
-    .sign-off { margin-top:24px; font-size:11.2vw; padding-top:1.28em; }
-    .sign-off img { width:2.08em; left:15%; bottom:.62em; }
+    .sign-off { margin-top:24px; font-size:11.2vw; padding-top:1.06em; }
+    .sign-off img { width:1.8em; bottom:.41em; }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
     body:not(.motion-off) .gel:hover img { animation:jelly .72s both; transform-origin:50% 77%; }
