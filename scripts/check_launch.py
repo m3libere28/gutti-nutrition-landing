@@ -13,7 +13,7 @@ async def track_launches(p):
         const show = HTMLDialogElement.prototype.showModal;
         HTMLDialogElement.prototype.showModal = function () {
             if (this.id === 'opening') {
-                launches.push([...this.querySelectorAll('img')].every(i => i.complete && i.naturalWidth));
+                launches.push([...this.querySelectorAll('img:not([hidden])')].every(i => i.complete && i.naturalWidth));
             }
             return show.call(this);
         };
@@ -23,6 +23,7 @@ async def track_launches(p):
 async def check(browser, device, scenario):
     p = await browser.new_page(**device)
     p.set_default_timeout(6500)
+    p.set_default_navigation_timeout(20000)
     legacy = []
     errors = []
     p.on('pageerror', lambda error: errors.append(str(error)))
@@ -33,6 +34,8 @@ async def check(browser, device, scenario):
             return await request.abort()
         if 'splash.mp4' in url:
             legacy.append(url)
+        if 'berry-' in url and scenario == 'missing-fruit':
+            return await request.abort()
         if 'letter-1-' in url:
             if scenario == 'missing':
                 return await request.abort()
@@ -43,7 +46,13 @@ async def check(browser, device, scenario):
     await track_launches(p)
     try:
         await p.goto(base, wait_until='domcontentloaded')
-        if scenario == 'delayed':
+        if scenario == 'missing-fruit':
+            await p.wait_for_selector('#opening[open]')
+            assert await p.evaluate('launches') == [True]
+            assert await p.locator('#opening .berry[hidden]').count() == 1
+            assert await p.locator('#opening .gold img:visible').count() == 6
+            await p.tap('.opening-skip')
+        elif scenario == 'delayed':
             await p.wait_for_selector('#opening[open]')
             assert await p.evaluate('launches') == [True]
             await p.tap('.opening-skip')
@@ -65,6 +74,7 @@ async def check(browser, device, scenario):
 async def check_installed(browser, device, mode):
     p = await browser.new_page(**device)
     p.set_default_timeout(6500)
+    p.set_default_navigation_timeout(20000)
     requests = []
     p.on('request', lambda request: requests.append(request.url))
     await p.route('https://**/*', lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
@@ -92,7 +102,19 @@ async def check_installed(browser, device, mode):
         await p.wait_for_function("document.querySelector('#opening .peek').currentSrc.includes('/motion/')")
         assert await p.locator('#opening .gold img').count() == 6
         if mode == 'manifest':
+            # Simulate leaving the app for longer than the entire intro.
+            await p.evaluate("""() => {
+                Object.defineProperty(document, 'hidden', {value:true, configurable:true});
+                document.dispatchEvent(new Event('visibilitychange'));
+            }""")
+            await p.wait_for_timeout(5000)
+            assert await p.locator('#opening[open]').is_visible()
+            await p.evaluate("""() => {
+                delete document.hidden;
+                document.dispatchEvent(new Event('visibilitychange'));
+            }""")
             await p.wait_for_selector('#opening', state='hidden')
+            assert await p.evaluate('launches') == [True]
         else:
             await p.tap('.opening-skip')
         await p.wait_for_selector('.founder', state='visible')
@@ -126,8 +148,8 @@ async def main():
         for engine, name in [(pw.webkit, 'iPhone 13'), (pw.chromium, 'Pixel 5')]:
             browser = await engine.launch()
             await asyncio.gather(*(check(browser, pw.devices[name], scenario)
-                                   for scenario in ('delayed', 'missing', 'stalled')))
-            print(name, 'passed delayed, missing and stalled artwork checks', flush=True)
+                                   for scenario in ('delayed', 'missing', 'stalled', 'missing-fruit')))
+            print(name, 'passed delayed, missing, stalled and optional artwork checks', flush=True)
             for mode in ('manifest', 'ios' if engine.name == 'webkit' else 'standalone'):
                 await check_installed(browser, pw.devices[name], mode)
                 print(name, mode, 'passed single launch, icons and replay', flush=True)

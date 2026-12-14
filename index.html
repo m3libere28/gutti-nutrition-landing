@@ -42,7 +42,8 @@
             animation:opening-light 1.4s ease-in-out infinite alternate;
         }
         @keyframes opening-light { from { opacity:.15; } }
-        html.opening-pending body { visibility:hidden; }
+        /* Delay the rest of the page's lazy images until the intro artwork is ready. */
+        html.opening-pending body { display:none; }
     </style>
     <script>
         // Paint the opening background before deferred scripts, without blocking a failed load.
@@ -66,9 +67,21 @@
                    !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData)) {
                 document.documentElement.classList.add('opening-pending');
                 // A background launch must not use up the loading budget before first view.
-                const armTimeout = () => setTimeout(() => document.documentElement.classList.remove('opening-pending'), 4200);
-                if (document.hidden) document.addEventListener('visibilitychange', armTimeout, {once:true});
-                else armTimeout();
+                const root = document.documentElement;
+                let timeout;
+                function armTimeout() {
+                    clearTimeout(timeout);
+                    if (!root.classList.contains('opening-pending')) {
+                        document.removeEventListener('visibilitychange', armTimeout);
+                    } else if (!document.hidden) {
+                        timeout = setTimeout(() => {
+                            root.classList.remove('opening-pending');
+                            document.removeEventListener('visibilitychange', armTimeout);
+                        }, 4200);
+                    }
+                }
+                document.addEventListener('visibilitychange', armTimeout);
+                armTimeout();
             }
         }
     </script>
@@ -151,7 +164,7 @@
         <div class="headline">
             <p class="kicker">Nutrition, movement &amp; family life</p>
             <h1>Eat well.<br><em>Move more.</em><br><span class="gel">
-            <img src="assets/orchard/feel-good.webp" width="2100" height="626" alt="Feel good."></span></h1>
+            <img src="assets/orchard/feel-good.webp" width="2100" height="626" loading="lazy" alt="Feel good."></span></h1>
             <p class="intro-deck">Join registered dietitian Emily Torres-Medaglia for workshops and free guides on food, fitness and feeding a family.</p>
             <div class="actions"><a class="action" href="resources.html">Find a guide <span aria-hidden="true">→</span></a><a href="#events-workshops">Workshops <span aria-hidden="true">↓</span></a></div>
         </div>
@@ -160,7 +173,7 @@
 <path d="M75 503C-68 483 96 290 261 194C444 83 700 20 605 195C572 263 445 284 490 222C519 181 593 261 554 349" stroke-width="4"/>
 <path d="M83 176l-26 -21M106 145l-15 -32M136 130l-3 -32 M550 484l22 10m-38 15l14 20" stroke-width="9"/>
 <path d="M574 295Q575 330 613 330Q576 331 574 366Q570 331 536 330Q570 328 574 295ZM129 525Q129 548 152 548Q129 549 129 571Q128 548 106 548Q128 547 129 525Z" fill="currentColor" stroke-width="3"/></svg>
-            <img class="founder" src="assets/guttie/emily.webp" width="890" height="1024" fetchpriority="high" alt="Emily Torres-Medaglia, registered dietitian nutritionist">
+            <img class="founder" src="assets/guttie/emily.webp" width="890" height="1024" loading="lazy" fetchpriority="high" alt="Emily Torres-Medaglia, registered dietitian nutritionist">
             <img class="fruit citrus-round" src="assets/opening/orange.webp" width="600" height="600" alt="">
             <img class="fruit leaf" src="assets/opening/leaf.webp" width="600" height="600" alt="">
             <img class="fruit blueberry" src="assets/opening/blue.webp" width="600" height="600" alt="">

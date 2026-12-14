@@ -46,10 +46,14 @@ export function initOpening() {
     let muted = true;
     let stopChime;
     let timer;
+    let remaining;
+    let started;
     let returnFocus;
     let request = 0;
     const root = document.documentElement;
     const images = Array.from(intro.querySelectorAll('img'));
+    const decorations = images.filter(img => img.closest('.harvest'));
+    const logo = images.filter(img => !decorations.includes(img));
 
     // Defer all the illustrations when a visitor has already seen the opening.
     for (const img of images) img.loading = 'lazy';
@@ -84,6 +88,32 @@ export function initOpening() {
         timer = setTimeout(finish, 460);
     }
 
+    function runTimeline(duration = 4300) {
+        clearTimeout(timer);
+        remaining = duration;
+        started = performance.now();
+        timer = setTimeout(exit, duration);
+    }
+
+    // Time spent with the screen locked or another app in front isn't viewing time.
+    document.addEventListener('visibilitychange', () => {
+        if (!intro.open || intro.classList.contains('leaving')) return;
+        const animations = intro.getAnimations({subtree:true});
+        if (document.hidden) {
+            clearTimeout(timer);
+            remaining = Math.max(0, remaining - (performance.now() - started));
+            for (const animation of animations) {
+                if (animation.playState === 'running') animation.pause();
+            }
+            silence();
+        } else {
+            for (const animation of animations) {
+                if (animation.playState === 'paused') animation.play();
+            }
+            runTimeline(remaining);
+        }
+    });
+
     async function start(manual) {
         // Decode the selected picture sources together before starting the CSS timeline.
         // If the head timeout has already revealed the page, never cover it again.
@@ -97,10 +127,23 @@ export function initOpening() {
                 img.fetchPriority = 'high';
                 img.loading = 'eager';
             }
-            await Promise.all(images.map(img => img.decode()));
+            // Give the fruit a short grace period. A late decoration should neither
+            // cancel the wordmark nor pop into the middle of its animation.
+            const ready = new Set();
+            const harvest = Promise.allSettled(decorations.map(async img => {
+                await img.decode();
+                ready.add(img);
+            }));
+            await Promise.all(logo.map(img => img.decode()));
+            await Promise.race([harvest, new Promise(resolve => setTimeout(resolve, 180))]);
+            if (document.hidden && !manual) {
+                await new Promise(resolve => document.addEventListener('visibilitychange', resolve, {once:true}));
+            }
             if (request !== current || (!manual && !root.classList.contains('opening-pending'))) return;
             if (document.hidden || document.querySelector('dialog[open]')) return;
+            for (const img of decorations) img.hidden = !ready.has(img);
             returnFocus = manual;
+            root.classList.remove('opening-pending');
             intro.showModal();
             root.classList.add('intro-active');
         } catch {
@@ -111,7 +154,7 @@ export function initOpening() {
             if (request === current) root.classList.remove('opening-pending');
         }
         try { sessionStorage.setItem(key, 'seen'); } catch { /* Optional. */ }
-        timer = setTimeout(exit, 4300);
+        runTimeline();
     }
     audio.addEventListener('click', () => {
         if (!muted) return silence();
@@ -121,9 +164,8 @@ export function initOpening() {
         audio.classList.add('sound-on');
         audio.querySelector('span').textContent = 'Sound on';
         audio.setAttribute('aria-label', 'Sound on. Mute intro');
-        clearTimeout(timer);
         for (const animation of intro.getAnimations({subtree:true})) animation.currentTime = 0;
-        timer = setTimeout(exit, 4300);
+        runTimeline();
     });
     skip.addEventListener('click', finish);
     intro.addEventListener('cancel', event => { event.preventDefault(); finish(); });
