@@ -593,15 +593,21 @@
             <p>Real science, tailored to you. No trends, no fear-mongering.</p>
             <a href="mailto:foodasmedicine@guttienutrition.com">Book Your Strategy Session</a>
         </div>
-        <video id="listen" width="1920" height="1080" muted playsinline loop controls preload="none"
-            aria-label="Purple Guttie dances in headphones between two speakers"
-            poster="assets/guttie/listen.webp" src="assets/guttie/listen.mp4"></video>
+        <div class="stage">
+            <video id="listen" width="1920" height="1080" playsinline controls loop preload="none"
+                aria-label="Purple Guttie sings into a microphone to an instrumental groove"
+                poster="assets/guttie/listen.webp" src="assets/guttie/listen.mp4"></video>
+            <button type="button" class="listen-play" hidden aria-controls="listen">▶ Play with sound</button>
+        </div>
     </header>
     <script>
         const dance = document.querySelector('#listen');
-        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-        if (!reduced.matches) dance.play().catch(() => { /* Use native play control. */ });
-        reduced.addEventListener('change', () => { if (reduced.matches) dance.pause(); });
+        const play = document.querySelector('.listen-play');
+        play.hidden = false;
+        play.addEventListener('click', () => {
+            dance.play().then(() => dance.focus()).catch(() => { play.hidden = true; });
+        });
+        dance.addEventListener('play', () => { play.hidden = true; });
     </script>
 
     <!-- SECTION 1: EMPATHY HOOK (Clearing the Fog) -->
@@ -630,7 +636,7 @@
                 </h3>
                 <p style="margin-top: 20px; font-weight: 500;">It is time to stop outsourcing your health to algorithms
                     and start trusting science.</p>
-                <img src="assets/guttie/wave.webp" loading="lazy" alt=""
+                <img src="assets/guttie_selfie_v2.png" loading="lazy" alt=""
                     style="max-width: 180px; display: block; margin: 30px auto 0; mix-blend-mode: multiply; opacity: 0.9;">
             </div>
         </div>
@@ -655,7 +661,7 @@
                         style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid var(--color-secondary);">
                         <p style="font-weight: 600;">We move beyond "Good vs. Bad" food labels.</p>
                     </div>
-                    <img src="assets/guttie/heart.webp" loading="lazy" alt=""
+                    <img src="assets/guttie_running.png" loading="lazy" alt=""
                         style="display: block; margin: 40px auto 0; max-width: 220px; mix-blend-mode: multiply;">
                 </div>
 
@@ -768,7 +774,7 @@
                         I teach you how to spot a fad. You will learn to look at a headline and ask, "Is this a clinical
                         study, or is this marketing?" empowering you to navigate the grocery store with confidence.
                     </p>
-                    <img src="assets/guttie/food.webp" loading="lazy" alt=""
+                    <img src="assets/guttie_singing_v2.png" loading="lazy" alt=""
                         style="max-width: 150px; margin-top: 20px; mix-blend-mode: multiply;">
                 </div>
             </div>

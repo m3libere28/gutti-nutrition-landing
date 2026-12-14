@@ -83,7 +83,7 @@
     transition: transform .24s;
 }
 .meet-guttie:hover, .meet-guttie:focus-visible { transform: rotate(2deg) scale(1.05); }
-.meet-guttie img { width: 100%; height: auto; display: block; filter: drop-shadow(0 5px 5px #0e38262e); }
+.meet-guttie img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; display: block; filter: drop-shadow(0 5px 5px #0e38262e); }
 .meet-guttie span {
     display: inline-block;
     position: relative;
@@ -130,7 +130,7 @@ button.crew { cursor: pointer; }
 .service-card:nth-child(4) .crew { background: #f0e9fa; }
 .service-card:nth-child(5) .crew { background: #ffe6e3; }
 .service-card:nth-child(6) .crew { background: #fff2c6; }
-.crew img { width: 190px; max-width: 100%; height: auto; margin: 0 auto 10px; transition: transform .25s; }
+.crew img { aspect-ratio: 1; object-fit: contain; padding: 14px; width: 190px; max-width: 100%; height: auto; margin: 0 auto 10px; transition: transform .25s; }
 @media (prefers-reduced-motion: no-preference) {
     .service-card:is(:hover, :focus-within) .crew img { transform: translateY(-4px) rotate(-4deg); }
 }

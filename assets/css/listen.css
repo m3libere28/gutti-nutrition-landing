@@ -33,3 +33,18 @@
     #navbar .brand { font-size: 1.15rem; gap: 6px; }
     #navbar .brand-logo { width: 44px; }
 }
+.stage { position: relative; }
+.stage video { display: block; }
+.listen-play {
+    position: absolute;
+    top: 5%;
+    left: 3%;
+    background: #143f36;
+    color: #fffaf0;
+    font: bold clamp(.8rem, 1vw, 1rem) var(--font-body, sans-serif);
+    padding: 12px 16px;
+    border-radius: 30px;
+    border: 1px solid #fffaf0;
+    cursor: pointer;
+}
+.listen-play:focus-visible { outline: 3px solid white; outline-offset: 3px; }
