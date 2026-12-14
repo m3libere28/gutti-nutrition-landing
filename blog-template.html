@@ -1,251 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
+    <meta charset="utf-8">
+    <title>Looking for the SIBO guide? | Guttie Nutrition</title>
+    <meta name="description" content="Read about symptoms, testing and questions to ask a clinician.">
+    <link rel="canonical" href="https://www.guttienutrition.com/blog-template.html">
+    <meta name="robots" content="noindex,follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Looking for the SIBO guide?">
+    <meta property="og:description" content="Read about symptoms, testing and questions to ask a clinician.">
+    <meta property="og:url" content="https://www.guttienutrition.com/blog-template.html">
+    <meta property="og:image" content="https://www.guttienutrition.com/assets/guttie-emblem.png">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://www.guttienutrition.com/blog-template.html",
+  "name": "Looking for the SIBO guide?",
+  "description": "Read about symptoms, testing and questions to ask a clinician.",
+  "inLanguage": "en-US",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Guttie Nutrition",
+    "url": "https://www.guttienutrition.com/",
+    "logo": "https://www.guttienutrition.com/assets/guttie-emblem.png"
+  }
+}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffbef">
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/guttie-wave.png">
+    <link rel="apple-touch-icon" href="/assets/guttie-icon.png">
+    <link rel="preload" href="/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5KPBWJVEY0"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-5KPBWJVEY0');
+        if (['www.guttienutrition.com', 'guttienutrition.com'].includes(location.hostname)) {
+            const tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-5KPBWJVEY0';
+            document.head.appendChild(tag);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', 'G-5KPBWJVEY0');
+        }
     </script>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Post Title | Guttie Nutrition</title>
-    <meta name="description" content="Article summary suitable for SEO.">
-    <link rel="icon" type="image/png" href="/assets/favicon-A9-UyUix.png?v=3">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
-
-    <style>
-        :root {
-            --color-primary: #5A8DEE;
-            --color-primary-dark: #3F72D3;
-            --color-secondary: #89D934;
-            --color-bg: #F8FAFC;
-            --color-surface: #FFFFFF;
-            --color-text: #2C3E50;
-            --color-text-light: #64748B;
-            --font-heading: 'Fredoka', sans-serif;
-            --font-body: 'Quicksand', sans-serif;
-            --container-width: 1200px;
-            --radius-lg: 24px;
-        }
-
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--color-bg);
-            color: var(--color-text);
-            line-height: 1.8;
-        }
-
-        .container {
-            max-width: var(--container-width);
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* Post Header */
-        .post-header {
-            padding: 120px 0 60px;
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .post-category {
-            color: var(--color-primary);
-            font-weight: 700;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-            display: inline-block;
-        }
-
-        .post-header h1 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            color: var(--color-primary-dark);
-            line-height: 1.2;
-            margin-bottom: 30px;
-        }
-
-        .post-meta {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            color: var(--color-text-light);
-            font-size: 0.95rem;
-        }
-
-        .author-img {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        /* Layout */
-        .post-layout {
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: 60px;
-            margin-bottom: 100px;
-        }
-
-        @media (max-width: 900px) {
-            .post-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .post-sidebar {
-                display: none;
-            }
-
-            /* Or move to bottom */
-        }
-
-        /* Content */
-        .post-content {
-            background: var(--color-surface);
-            padding: 40px;
-            border-radius: var(--radius-lg);
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            font-size: 1.1rem;
-        }
-
-        .post-content h2 {
-            margin: 40px 0 20px;
-            color: var(--color-primary-dark);
-        }
-
-        .post-content p {
-            margin-bottom: 20px;
-        }
-
-        .post-content ul {
-            margin: 0 0 20px 20px;
-        }
-
-        .post-content li {
-            margin-bottom: 10px;
-        }
-
-        /* Sidebar */
-        .post-sidebar {
-            position: sticky;
-            top: 20px;
-            height: fit-content;
-        }
-
-        .sidebar-widget {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-        }
-
-        .sidebar-title {
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-            color: var(--color-primary-dark);
-            border-bottom: 2px solid var(--color-secondary-light);
-            padding-bottom: 10px;
-        }
-
-        .toc-link {
-            display: block;
-            color: var(--color-text-light);
-            text-decoration: none;
-            margin-bottom: 12px;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
-
-        .toc-link:hover {
-            color: var(--color-primary);
-        }
-
-        .cta-box {
-            background: linear-gradient(135deg, #5A8DEE, #7B61FF);
-            color: white;
-            text-align: center;
-        }
-
-        .cta-btn {
-            background: var(--color-secondary);
-            color: var(--color-text);
-            padding: 12px 25px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-block;
-            margin-top: 20px;
-        }
-
-        /* Footer */
-        footer {
-            background: white;
-            padding: 60px 0;
-            text-align: center;
-            margin-top: auto;
-        }
-
-        .footer-nav-link {
-            color: var(--color-text);
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: 600;
-        }
-    </style>
-
-  <script type="module" crossorigin src="/assets/main-_2oSX-eH.js"></script>
+  <script type="module" crossorigin src="/assets/main-CdZCO3g-.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CKd3Dq3p.css">
 </head>
-
-<body>
-
-    <!-- Navigation (Same as Main) -->
-    <nav class="navbar navbar-inverse" id="navbar">
-        <div class="nav-content container">
-            <a href="index.html" class="brand">
-                <img src="/assets/logo-Cv-xR-w-.png" alt="Guttie Nutrition Logo" class="brand-logo">
-                <div>Guttie<span>Nutrition</span></div>
+<body class="site notice-page">
+    <a class="skip" href="#content">Skip to content</a>
+    <!-- Navigation -->
+    <nav class="navbar" aria-label="Primary" id="navbar">
+        <div class="nav-content site-width">
+            <a href="index.html" class="brand" aria-label="Guttie Nutrition Homepage">
+                <img src="/assets/brand-3TNRIIJy.webp" alt="" width="55" height="55" class="brand-logo">
+                <div>Guttie <span>Nutrition</span></div>
             </a>
-            <div class="desktop-only nav-links">
-                <a href="index.html" class="nav-link">Home</a>
-                <div class="dropdown">
-                    <a href="#" class="nav-link">Services <span style="font-size: 0.8em;">▼</span></a>
+            <div class="site-links nav-links">
+                <a href="index.html#about" class="nav-link">Meet Emily</a>
+                <a href="index.html#events-workshops" class="nav-link">Workshops</a>
+                <details class="dropdown">
+                    <summary class="nav-link">Services</summary>
                     <div class="dropdown-menu">
-                        <a href="weight-management.html" class="dropdown-item">Weight Loss</a>
+                        <a href="weight-management.html" class="dropdown-item">Weight Management</a>
                         <a href="gut-health.html" class="dropdown-item">Gut Health</a>
-                        <a href="raising-confident-eaters.html" class="dropdown-item">Picky Eaters</a>
+                        <a href="raising-confident-eaters.html" class="dropdown-item">Family Nutrition</a>
                         <a href="maternity-care.html" class="dropdown-item">Maternity Care</a>
                         <a href="wellness-coaching.html" class="dropdown-item">Wellness Coaching</a>
-                        <a href="resources.html" class="nav-link">Resources</a>`n
+
                     </div>
-                </div>
-                <a href="resources.html" class="nav-link active">Resources</a>
+                </details>
+                <a href="resources.html" class="nav-link">Learn</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+                <a href="quiz.html" class="action">Free Nutrition Quiz</a>
             </div>
+            <button id="motion-switch" type="button" aria-label="Disable Guttie hover animations" hidden>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                    <path d="M10 4Q11 12 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 4Z M18 2V8M15 5H21"/>
+                    <path class="motion-slash" d="M3 3L21 21" stroke-width="2.5"/>
+                </svg>
+            </button>
+            <button class="effects audio-toggle" type="button" aria-label="Guttie hover sounds" aria-pressed="false" title="Guttie hover sounds" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 9H6L12 4V20L6 15H2Z"/>
+                    <path class="muted-speaker" d="M16 10L21 15M21 10L16 15"/>
+                    <path class="live-speaker" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/>
+                </svg>
+                <span hidden>Off</span>
+            </button>
             <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
                 <span></span>
                 <span></span>
@@ -255,105 +99,71 @@
     </nav>
 
     <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay" id="mobile-menu">
+    <div class="mobile-menu-overlay" role="navigation" aria-label="Mobile" id="mobile-menu">
         <a href="index.html" class="mobile-nav-link">Home</a>
-        <a href="weight-management.html" class="mobile-nav-link">Weight Loss</a>
+        <a href="resources.html" class="mobile-nav-link">Reading room</a>
+        <a href="index.html#events-workshops" class="mobile-nav-link">Workshops</a>
+        <a href="quiz.html" class="mobile-nav-link">Free Nutrition Quiz</a>
+        <a href="index.html#about" class="mobile-nav-link">Meet Emily</a>
+        <a href="index.html#contact" class="mobile-nav-link">Contact</a>
+        <a href="weight-management.html" class="mobile-nav-link">Weight Management</a>
         <a href="gut-health.html" class="mobile-nav-link">Gut Health</a>
-        <a href="raising-confident-eaters.html" class="mobile-nav-link">Picky Eaters</a>
+        <a href="raising-confident-eaters.html" class="mobile-nav-link">Family Nutrition</a>
         <a href="maternity-care.html" class="mobile-nav-link">Maternity Care</a>
         <a href="wellness-coaching.html" class="mobile-nav-link">Wellness Coaching</a>
-        <a href="resources.html" class="mobile-nav-link active">Resources</a>
+
     </div>
 
-    <article>
-        <header class="post-header">
-            <span class="post-category">Gut Health</span>
-            <h1>5 Signs You Have SIBO (And What To Do About It)</h1>
-            <div class="post-meta">
-                <img src="/assets/emily_profile_update-BUSyG7JJ.jpg" alt="Emily Torres-Medaglia" class="author-img">
-                <div>
-                    <strong>Emily Torres-Medaglia, RDN</strong><br>
-                    <span>December 15, 2025 • 5 min read</span>
-                </div>
-            </div>
-        </header>
-
-        <div class="container post-layout">
-
-            <!-- Main Content -->
-            <div class="post-content">
-                <p><strong>Bloating isn't just "normal."</strong> If you look 6 months pregnant after eating a salad,
-                    something else is going on.</p>
-
-                <h2 id="what-is-sibo">What is SIBO?</h2>
-                <p>Small Intestinal Bacterial Overgrowth (SIBO) occurs when bacteria that normally live in the large
-                    intestine migrate upwards...</p>
-
-                <h2 id="symptoms">Common Symptoms</h2>
-                <ul>
-                    <li>Bloating immediately after meals</li>
-                    <li>Abdominal pain and cramping</li>
-                    <li>Constipation, diarrhea, or both</li>
-                    <li>Brain fog and fatigue</li>
-                </ul>
-
-                <h2 id="root-cause">Finding the Root Cause</h2>
-                <p>Treating SIBO isn't just about killing the bacteria; it's about finding out <em>why</em> they are
-                    there in the first place.</p>
-
-                <h2 id="next-steps">Next Steps</h2>
-                <p>If this sounds like you, stop guessing. A breath test can confirm SIBO.</p>
-            </div>
-
-            <!-- Sidebar -->
-            <aside class="post-sidebar">
-                <div class="sidebar-widget">
-                    <h3 class="sidebar-title">Table of Contents</h3>
-                    <a href="#what-is-sibo" class="toc-link">What is SIBO?</a>
-                    <a href="#symptoms" class="toc-link">Common Symptoms</a>
-                    <a href="#root-cause" class="toc-link">Finding the Root Cause</a>
-                    <a href="#next-steps" class="toc-link">Next Steps</a>
-                </div>
-
-                <div class="sidebar-widget cta-box">
-                    <h3 style="color: white; margin-bottom: 10px;">Still Bloated?</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 0;">Get a personalized plan to heal your gut.</p>
-                    <a href="gut-health.html" class="cta-btn">View Services</a>
-                </div>
-            </aside>
-
-        </div>
-    </article>
-
+    <main id="content" tabindex="-1">
+<section class="site-width split notice">
+    <div>
+        <p class="kicker">Guttie Nutrition</p>
+        <h1>Looking for the SIBO guide?</h1>
+        <p class="lead-copy">Read about symptoms, testing and questions to ask a clinician.</p>
+        <div class="actions"><a href="blog-sibo.html" class="action">Read the guide</a><a href="index.html">Back home</a></div>
+    </div>
+    <div class="guide-art"><img data-motion="wave" src="/assets/wave-hero-CIyJ8pFu.webp" alt="" width="640" height="640" fetchpriority="high"></div>
+</section>
+    </main>
     <footer>
-        <div class="container">
-            <div style="margin-bottom: 20px;">
-                <a href="index.html" class="footer-nav-link">Home</a>
-                <a href="resources.html" class="footer-nav-link">All Articles</a>
-                <a href="mailto:foodasmedicine@guttienutrition.com" class="footer-nav-link">Contact</a>
+    <div class="site-width">
+        <div class="foot-grid">
+            <div>
+                <a class="brand" href="index.html">Guttie Nutrition</a>
+                <p>Fort Lauderdale, Florida</p>
+                <button class="effects" type="button" aria-pressed="false" hidden>Guttie sounds <span>Off</span></button>
             </div>
-            <p>&copy; 2025 Con Amor Marketing LLC. All Rights Reserved. | <a href="#" id="privacy-link"
-                    style="color: white; text-decoration: none;">Privacy Policy</a> | <a href="#" id="terms-link"
-                    style="color: white; text-decoration: none;">Terms of Service</a></p>
-
-            <div
-                style="font-size: 0.75rem; opacity: 0.6; margin-top: 30px; max-width: 900px; margin-left: auto; margin-right: auto; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
-                <p><strong>Disclaimer:</strong> Guttie Nutrition provides nutritional information for educational
-                    purposes only. This is not medical advice and does not create a practitioner-client relationship.
-                    Consult a physician before making any changes to your diet or health regimen. <a href="#"
-                        id="disclaimer-link-footer" style="color: inherit; text-decoration: underline;">Read Full
-                        Disclaimer</a></p>
-            </div>
+            <nav aria-label="Explore">
+                <a href="index.html#services">Nutrition services</a>
+                <a href="index.html#events-workshops">Workshops</a>
+                <a href="resources.html">Reading room</a>
+                <a href="quiz.html">Free nutrition quiz</a>
+            </nav>
+            <nav aria-label="Connect">
+                <a href="mailto:foodasmedicine@guttienutrition.com">Email Us</a>
+                <a href="https://my.practicebetter.io/" target="_blank" rel="noopener noreferrer">Client Portal</a>
+                <a href="https://www.instagram.com/guttienutrition" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.linkedin.com/in/emilymedaglia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://share.google/CIcHIbCHOZpWj0LAv" target="_blank" rel="noopener noreferrer">Leave a review</a>
+            </nav>
         </div>
-    </footer>
+        <div class="sign-off">
+            <span aria-hidden="true">Guttie <em>Nutrition</em></span>
+            <img src="/assets/perch-hero-gfnT7jhY.webp" data-motion="perch" loading="lazy" width="480" height="480" alt="Green Guttie waving and swinging its feet">
+        </div>
+        <div class="fine">
+            <p>Nutrition education only. This site does not provide medical advice or establish a practitioner–client relationship.</p>
+            <button id="privacy-link" data-policy="privacy">Privacy</button>
+            <button id="terms-link" data-policy="terms">Terms &amp; cookies</button>
+            <button id="disclaimer-link-footer" data-policy="disclaimer">Medical disclaimer</button>
+            <small>© Con Amor Marketing LLC</small>
+        </div>
+    </div>
+</footer>
 
-
-
-    <div id="privacy-modal" class="modal">
-        <div class="modal-content">
-            <span class="btn btn-liquid close-btn">&times;</span>
-            <div class="modal-body">
-                <h2>PRIVACY POLICY</h2>
+    <dialog class="policy" id="privacy-modal" aria-labelledby="privacy-heading">
+    <form method="dialog"><button class="close" aria-label="Close dialog" autofocus>×</button></form>
+    <div><h2 id="privacy-heading">PRIVACY POLICY</h2>
                 <p><strong>Last Updated: 12/10/2025</strong></p>
 
                 <h3>1. Introduction</h3>
@@ -502,17 +312,11 @@
                 <p>If you have questions or comments about this policy, you may email us at
                     foodasmedicine@guttienutrition.com or
                     contact us by post at:</p>
-                <p>Con Amor Marketing LLC<br>Ft. Lauderdale, Florida<br>United States</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Terms of Service Modal -->
-    <div id="terms-modal" class="modal">
-        <div class="modal-content">
-            <span class="btn btn-liquid close-btn-terms close-btn">&times;</span>
-            <div class="modal-body">
-                <h2>TERMS AND CONDITIONS</h2>
+                <p>Con Amor Marketing LLC<br>Ft. Lauderdale, Florida<br>United States</p></div>
+</dialog>
+<dialog class="policy" id="terms-modal" aria-labelledby="terms-heading">
+    <form method="dialog"><button class="close" aria-label="Close dialog" autofocus>×</button></form>
+    <div><h2 id="terms-heading">TERMS AND CONDITIONS</h2>
                 <p><strong>Last Updated: 12/10/2025</strong></p>
 
                 <h3>1. Agreement to Terms</h3>
@@ -626,8 +430,13 @@
                     Site at any time, without prior notice.</p>
 
                 <h3>12. Contact Us</h3>
-                <p>Con Amor Marketing LLC<br>Ft. Lauderdale, Florida<br>United States<br>Email:
-                    foodasmedicine@guttienutrition.com
+                <p>Con Amor Marketing LLC<br>Ft. Lauderdale, Florida<br>United States<br>
+                    <strong>Serving Florida & South Florida Area</strong><br>
+                    Email: foodasmedicine@guttienutrition.com<br>
+                    <a href="https://share.google/CIcHIbCHOZpWj0LAv" target="_blank"
+                        style="color: var(--color-primary); font-weight: 700; margin-top: 10px; display: inline-block;">
+                        ⭐ Leave a Google Review
+                    </a>
                 </p>
 
                 <hr style="margin: 40px 0; border: 0; border-top: 1px solid #ccc;">
@@ -713,17 +522,11 @@
                 <p>If you have questions or comments about this Cookie Policy, please contact us at:</p>
                 <p>Con Amor Marketing LLC<br>Ft. Lauderdale, Florida<br>United States<br>Email:
                     foodasmedicine@guttienutrition.com
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Medical Disclaimer Modal -->
-    <div id="disclaimer-modal" class="modal">
-        <div class="modal-content">
-            <span class="btn btn-liquid close-btn-disclaimer close-btn">&times;</span>
-            <div class="modal-body">
-                <h2>WEBSITE MEDICAL DISCLAIMER</h2>
+                </p></div>
+</dialog>
+<dialog class="policy" id="disclaimer-modal" aria-labelledby="disclaimer-heading">
+    <form method="dialog"><button class="close" aria-label="Close dialog" autofocus>×</button></form>
+    <div><h2 id="disclaimer-heading">WEBSITE MEDICAL DISCLAIMER</h2>
                 <p><strong>Last Updated: 12/17/2025</strong></p>
 
                 <h3>1. For Informational Purposes Only</h3>
@@ -751,21 +554,8 @@
                 <h3>5. Personal Responsibility & Results</h3>
                 <p>By using this website, you acknowledge that you are participating voluntarily in using our website
                     and that you are solely and personally responsible for your choices, actions, and results, now and
-                    in the future. There is no guarantee that you will attain a particular result or health outcome.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- GLOBAL SCRIPTS -->
-
-
-    <!-- PAGE SPECIFIC LOGIC (Splash, Parallax) -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Logic to be added
-        });
-    </script>
+                    in the future. There is no guarantee that you will attain a particular result or health outcome.</p></div>
+</dialog>
 
 </body>
-
 </html>
