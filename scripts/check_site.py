@@ -97,10 +97,16 @@ with sync_playwright() as pw:
     assert p.locator('#opening').is_hidden()
     p.goto(base)
     p.locator('#opening[open]').wait_for(timeout=3000)
+    # The opening bounce starts without a hover, even with a desktop pointer.
+    p.wait_for_function("""() => {
+        const img = document.querySelector('#opening .peek');
+        return img.currentSrc.includes('/motion/splash-water') && img.complete && img.naturalWidth;
+    }""", timeout=3000)
     assert p.locator('#opening img').evaluate_all('imgs=>imgs.every(img=>img.complete && img.naturalWidth)')
     assert p.locator('link[rel=manifest]').get_attribute('href')=='/manifest.json'
     p.click('.opening-skip')
     assert p.locator('#opening').is_hidden()
+    p.wait_for_function("() => document.querySelector('#opening .peek').src.includes('splash-water-hero-')")
     p.reload()
     assert p.locator('#opening').is_hidden()
     p.click('.replay-opening')

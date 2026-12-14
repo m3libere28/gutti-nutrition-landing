@@ -28,12 +28,13 @@ export function initMascots() {
     }
 
     function updateVisible() {
-        if (!automatic()) return;
         const dialog = document.querySelector('dialog[open]');
         const blocked = document.hidden || !enabled || document.body.classList.contains('menu-open') ||
             document.documentElement.classList.contains('opening-pending');
         for (const [img, actor] of actors) {
-            if (blocked || !visible.has(img) || (dialog && !dialog.contains(img))) actor.stop();
+            if (!actor.intro && !automatic()) continue;
+            if (blocked || !visible.has(img) || (actor.intro && !actor.intro.open) ||
+                (dialog && !dialog.contains(img))) actor.stop();
             else actor.schedule();
         }
     }
@@ -48,6 +49,7 @@ export function initMascots() {
     }, { threshold: .15, rootMargin: '-68px 0px 0px' });
 
     for (const img of images) {
+        const intro = img.closest('#opening');
         const still = img.getAttribute('src');
         const parent = img.closest('a,button');
         const hover = img.closest('.tile,.topic,.next-story,button') || img;
@@ -70,9 +72,9 @@ export function initMascots() {
         }
         function schedule() {
             if (paused || failed || timer || img.getAttribute('src') !== still) return;
-            timer = setTimeout(() => play(true), 140);
+            timer = setTimeout(() => play(true), intro ? 0 : 140);
         }
-        actors.set(img, { stop, schedule, label });
+        actors.set(img, { stop, schedule, label, intro });
         if (observer) observer.observe(img);
 
         function play(auto = false) {
@@ -96,6 +98,14 @@ export function initMascots() {
                 if (!auto && !img.closest('#opening')) sound(name);
             }
         }
+
+        img.addEventListener('error', () => {
+            if (img.getAttribute('src') === still) return;
+            failed = true;
+            stop();
+        });
+        // The splash plays with the rest of the intro, even without a pointer.
+        if (intro) continue;
 
         // A scroll gesture must not cancel an in-view loop or consume a link tap.
         function stopManual() {
@@ -148,11 +158,6 @@ export function initMascots() {
             });
             img.addEventListener('blur', stopManual);
         }
-        img.addEventListener('error', () => {
-            if (img.getAttribute('src') === still) return;
-            failed = true;
-            stop();
-        });
     }
 
     function sync() {
@@ -193,7 +198,9 @@ export function initMascots() {
     for (const dialog of document.querySelectorAll('dialog')) {
         overlays.observe(dialog, { attributes:true, attributeFilter:['open'] });
     }
-    window.addEventListener('blur', () => { if (!automatic()) stopAll(); });
+    window.addEventListener('blur', () => {
+        if (!automatic() && !document.querySelector('#opening[open]')) stopAll();
+    });
     window.addEventListener('pagehide', stopAll);
     window.addEventListener('pageshow', updateVisible);
     document.addEventListener('visibilitychange', () => document.hidden ? stopAll() : updateVisible());
