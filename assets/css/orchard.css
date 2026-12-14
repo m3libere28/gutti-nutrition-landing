@@ -104,7 +104,7 @@ body:has(.archive) #details { background:#e4efda; }
 footer .foot-grid { padding-bottom:0; }
 @media(max-width:760px) {
     .sign-off { margin-top:24px; font-size:11.2vw; padding-top:1.06em; }
-    .sign-off img { width:1.8em; bottom:.41em; }
+    .sign-off img { width:1.7em; bottom:.405em; }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
     body:not(.motion-off) .gel:hover img { animation:jelly .72s both; transform-origin:50% 77%; }
