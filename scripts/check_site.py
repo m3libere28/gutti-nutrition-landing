@@ -75,6 +75,25 @@ with sync_playwright() as pw:
         assert obj.path[1:] in targets and (not obj.fragment or obj.fragment in targets[obj.path[1:]]),url
     print(len(targets),'pages,',len(links),'unique links',issues,flush=True)
     p.goto(base)
+    # Both homepage entry points should open a captioned film with usable text links.
+    for w,trigger in [(320,'.meet-guttie'), (1200,'.crew')]:
+        p.set_viewport_size(dict(width=w,height=760))
+        p.click(trigger)
+        p.wait_for_function("""() => {
+            const v = document.querySelector('#welcome video');
+            return v.readyState >= 2 && v.duration > 38 && v.duration < 40;
+        }""")
+        p.evaluate("document.querySelector('#welcome video').pause()")
+        p.click('#welcome summary')
+        assert p.locator('#welcome details p').count()==7
+        assert p.locator('#welcome details a').count()==7
+        assert p.locator('#welcome').evaluate('el => el.scrollWidth <= el.clientWidth')
+        assert p.locator('#welcome summary').evaluate("""s =>
+            s.getBoundingClientRect().right <= document.querySelector('.film-quiz').getBoundingClientRect().left""")
+        p.keyboard.press('Escape')
+        p.wait_for_function("""() => !document.querySelector('#welcome details').open
+            && document.querySelector('#welcome video').currentTime === 0""")
+    p.set_viewport_size(dict(width=320,height=900))
     p.click('#mobile-menu-btn')
     assert p.locator('#mobile-menu a').first.is_visible()
     p.keyboard.press('Escape')

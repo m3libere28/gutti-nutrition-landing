@@ -298,12 +298,14 @@ document.addEventListener('DOMContentLoaded', () => {
         for (const button of document.querySelectorAll('[data-show-film]')) {
             button.addEventListener('click', () => {
                 welcome.showModal();
+                welcome.scrollTop = 0;
                 film.play().catch(() => { /* Keep native controls available. */ });
             });
         }
         welcome.addEventListener('close', () => {
             film.pause();
             film.currentTime = 0;
+            welcome.querySelector('details')?.removeAttribute('open');
         });
     }
 

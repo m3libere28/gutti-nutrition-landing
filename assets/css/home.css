@@ -45,9 +45,23 @@
     top: -14px;
     background: var(--ink);
     color: white;
-    padding: 8px 11px;
+    padding: 8px 9px;
+    white-space: nowrap;
     font: bold clamp(.71rem, 1vw, .88rem) var(--font-body);
     border-radius: 30px;
+}
+.home #welcome { width:min(94vw, 1080px, max(440px, 144dvh)); max-height:94dvh; }
+.home #welcome form { position:sticky; top:0; z-index:2; }
+.home #welcome video { max-height:calc(94dvh - 74px); }
+.film-links { position:relative; background:var(--paper); padding:12px clamp(14px,3vw,30px); font-size:1rem; }
+.film-quiz { position:absolute; top:12px; right:clamp(14px,3vw,30px); padding:9px 0; }
+.film-links summary { width:fit-content; cursor:pointer; padding:9px 0; font-weight:700; }
+.film-links strong { display:block; font-family:Fredoka,var(--font-body); font-weight:600; }
+.film-links p { max-width:76ch; margin:0 auto; padding:16px 0; border-top:1px solid var(--line); }
+@media (max-width:460px) {
+    .film-links { font-size:.86rem; padding-inline:10px; }
+    .film-quiz { right:10px; }
+    .home #welcome button { top:5px; right:5px; width:34px; height:34px; font-size:1.35rem; }
 }
 .intro figcaption {
     position: absolute;
@@ -107,7 +121,7 @@
     .intro { padding:50px 22px 44px; gap:58px; }
     .intro h1 { font-size:clamp(2.64rem,11vw,4.4rem); margin:18px 0 26px; }
     .intro figure { width:min(90%,370px); }
-    .meet-guttie { right:-7%; }
+    .meet-guttie { right:-4%; }
     .intro .actions { gap:16px; }
     .intro .actions a { font-size:.91rem; }
     .intro .action { padding:12px 16px; gap:9px; }
