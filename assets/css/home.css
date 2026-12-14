@@ -90,7 +90,37 @@
 .schedule em { color:var(--leaf); }
 .events-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
 .events-calendar { background:var(--paper); border-radius:28px; padding:24px; }
-.archive-link { display:block; width:fit-content; margin-top:20px; font-size:1rem; }
+.archive-feature {
+    display:grid;
+    grid-template-columns: minmax(0, 1fr) 30%;
+    align-items:center;
+    padding:clamp(24px,3vw,44px);
+    background:#ffe3bf;
+    border-radius:28px;
+    text-decoration:none;
+    font-weight:500;
+    overflow:hidden;
+}
+.archive-feature h3 { font:400 clamp(2.1rem,3.3vw,3rem)/1.02 var(--display); letter-spacing:-.04em; }
+.archive-feature p { font-size:1rem; margin-top:12px; }
+.archive-feature h3 + p { font-weight:700; font-size:.9rem; }
+.archive-link { display:block; width:fit-content; margin:20px 0; font-size:1rem; font-weight:700; text-decoration:underline; }
+.archive-feature .archive-link { margin-bottom:0; }
+.archive-feature:hover .archive-link { text-decoration-thickness:2px; }
+.reset-art { position:relative; aspect-ratio:2/3; }
+.reset-art > * { position:absolute; width:124%; max-width:none; }
+.reset-art svg { top:-20%; }
+.reset-art img:nth-of-type(1) { top:15%; transform:rotate(-18deg); }
+.reset-art img:nth-of-type(2) { width:80%; top:-16%; left:23%; transform:rotate(24deg); }
+.reset-art img:nth-of-type(3) { width:57%; top:73%; left:5%; }
+.schedule-dates { border-top:1px solid var(--line); margin-top:20px; }
+.schedule-dates summary { display:flex; justify-content:space-between; align-items:center; font-weight:700; cursor:pointer; padding:10px 0; }
+.schedule-dates summary::after { font-size:1.45rem; }
+@media (max-width:520px), (min-width:761px) and (max-width:970px) {
+    .archive-feature { position:relative; display:block; }
+    .archive-feature h3 { max-width:67%; }
+    .reset-art { position:absolute; width:min(24%,86px); right:6%; top:26px; }
+}
 .events-calendar-header { display:flex; align-items:center; justify-content:space-between; text-align:center; font-weight:700; gap:8px; }
 .events-calendar-nav { flex-shrink:0; width:44px; height:44px; border-radius:50%; color:white; background:var(--ink); }
 .events-calendar-weekdays,.events-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center; }

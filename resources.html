@@ -32,15 +32,34 @@
     <!-- include:navigation -->
     <main id="content" tabindex="-1">
 <header class="site-width library-head">
-    <p class="kicker">Guttie guides</p>
-    <h1>The <em>reading room.</em></h1>
-    <label for="topic-search">Search by topic</label>
-    <input type="search" id="topic-search" placeholder="Try movement, fertility or family meals">
-    <p role="status" id="results"></p>
+    <div class="library-title">
+        <div>
+            <p class="kicker">Guttie guides</p>
+            <h1>The <em>reading room.</em></h1>
+        </div>
+        <label for="topic-search" hidden>
+            <span class="sr-only">Search guides by topic</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"/><path d="M15 15L21 21" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="topic-search" autocomplete="off" placeholder="Search guides by topic">
+        </label>
+    </div>
+    <div id="topics" role="group" aria-label="Filter guides by topic" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All guides</button>
+        <button type="button" data-filter="digestion" aria-pressed="false">Digestion</button>
+        <button type="button" data-filter="family" aria-pressed="false">Family meals</button>
+        <button type="button" data-filter="pregnancy" aria-pressed="false">Pregnancy &amp; postpartum</button>
+        <button type="button" data-filter="movement" aria-pressed="false">Movement &amp; energy</button>
+    </div>
+    <div class="search-summary">
+        <p role="status" id="results"></p>
+        <button type="button" id="clear-guides" hidden>Clear filters</button>
+    </div>
 </header>
 <section class="site-width library" aria-label="All guides">
     <h2 class="sr-only">All guides</h2>
-        <a class="guide-card featured" href="blog-movement.html">
+        <a class="guide-card featured" href="blog-movement.html" data-topic="movement" data-keywords="exercise workouts fitness active routine weekly movement plan">
             <div class="tile"><img data-motion="hoops" src="assets/guttie/hoops-hero.webp" width="560" height="560" alt=""></div>
             <div>
                 <small>Movement · Weekly planner</small>
@@ -49,37 +68,37 @@
                 <span>Explore the guide →</span>
             </div>
         </a>
-        <a class="guide-card" href="blog-bloating.html">
+        <a class="guide-card" href="blog-bloating.html" data-topic="digestion" data-keywords="bloating digestion gut health gas stomach belly bloated meals">
             <div class="tile"><img data-motion="spaghetti" src="assets/guttie/spaghetti-hero.webp" alt="" width="640" height="640" loading="lazy"></div>
             <small>Digestive health</small>
             <h3>Why do I feel bloated after eating?</h3>
             <p>A tight waistband can have several explanations. The timing and the other symptoms you notice can help you decide what to ask next.</p>
         </a>
-        <a class="guide-card" href="blog-pediatric.html">
+        <a class="guide-card" href="blog-pediatric.html" data-topic="family" data-keywords="picky eating eaters kids children toddlers selective eating feeding dinner">
             <div class="tile"><img data-motion="jump" src="assets/guttie/jump-hero.webp" alt="" width="640" height="640" loading="lazy"></div>
             <small>Family meals</small>
             <h3>When a child says “no” to dinner</h3>
             <p>A familiar food, a small change and permission to pass can make the table a more comfortable place to explore.</p>
         </a>
-        <a class="guide-card" href="blog-fertility.html">
+        <a class="guide-card" href="blog-fertility.html" data-topic="pregnancy" data-keywords="gut health conception preconception pregnancy fertility">
             <div class="tile"><img data-motion="family" src="assets/guttie/family-hero.webp" alt="" width="640" height="640" loading="lazy"></div>
             <small>Before pregnancy</small>
             <h3>Fertility and the gut microbiome</h3>
             <p>Researchers are studying how gut bacteria interact with estrogen. What can that research actually tell you when you’re trying to conceive?</p>
         </a>
-        <a class="guide-card" href="blog-mom-burnout.html">
+        <a class="guide-card" href="blog-mom-burnout.html" data-topic="movement" data-keywords="tired fatigue burnout routines low energy moms parents">
             <div class="tile"><img data-motion="selfie" src="assets/guttie/selfie-hero.webp" alt="" width="640" height="640" loading="lazy"></div>
             <small>Energy and routines</small>
             <h3>When the afternoon slump keeps coming back</h3>
             <p>If the school run feels like a second shift, it can be hard to tell what’s draining your energy. Start with the pattern instead of blaming one food.</p>
         </a>
-        <a class="guide-card" href="blog-sibo.html">
+        <a class="guide-card" href="blog-sibo.html" data-topic="digestion" data-keywords="digestion gut health digestive symptoms sibo tests">
             <div class="tile"><img data-motion="run" src="assets/guttie/run-hero.webp" alt="" width="640" height="640" loading="lazy"></div>
             <small>Digestive health</small>
             <h3>What can a SIBO test tell you?</h3>
             <p>Bloating alone cannot tell you whether you have small intestinal bacterial overgrowth. Here’s what goes into a clinical evaluation.</p>
         </a>
-        <a class="guide-card" href="blog-fourth-trimester.html">
+        <a class="guide-card" href="blog-fourth-trimester.html" data-topic="pregnancy" data-keywords="new mom postpartum post partum after pregnancy meal prep">
             <div class="tile"><img data-motion="cradle" src="assets/guttie/cradle-hero.webp" alt="" width="640" height="640" loading="lazy"></div>
             <small>Postpartum</small>
             <h3>Eating in the fourth trimester</h3>

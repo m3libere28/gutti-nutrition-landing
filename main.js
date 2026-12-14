@@ -33,6 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!calendarRoot || !monthLabel || !prevBtn || !nextBtn || !listRoot || !selectedRoot) return;
 
+        const calendar = calendarRoot.closest('details');
+        calendar.hidden = false;
         const pad2 = (n) => String(n).padStart(2, '0');
         const toKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
         const parseLocalDate = (dateStr) => {
@@ -129,7 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentMonth = new Date(d.getFullYear(), d.getMonth(), 1);
                 renderSelected(ev.date);
                 renderCalendar();
-                document.getElementById('events-workshops')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+                calendar.open = true;
+                calendarRoot.querySelector('.selected').focus();
             });
 
             actions.appendChild(cta);
@@ -155,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (upcoming.length === 0) {
                 const empty = document.createElement('div');
                 empty.className = 'events-empty';
-                empty.textContent = 'No upcoming events are scheduled.';
+                empty.textContent = 'No new dates are scheduled yet.';
                 listRoot.appendChild(empty);
                 return;
             }
@@ -201,13 +204,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     const offset = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -7, ArrowDown: 7 }[event.key];
                     if (!offset) return;
                     event.preventDefault();
-                    const dates = calendarRoot.querySelectorAll('button');
-                    const next = dates[day - 1 + offset];
-                    if (next) {
-                        cell.tabIndex = -1;
-                        next.tabIndex = 0;
-                        next.focus();
-                    }
+                    const target = new Date(d.getFullYear(), d.getMonth(), day + offset);
+                    if (target.getMonth() !== d.getMonth()) changeMonth(Math.sign(offset));
+                    calendarRoot.querySelector('button[tabindex="0"]').tabIndex = -1;
+                    const next = calendarRoot.querySelectorAll('button')[target.getDate() - 1];
+                    next.tabIndex = 0;
+                    next.focus();
                 });
                 cell.addEventListener('click', () => {
                     calendarRoot.querySelector('button[tabindex="0"]').tabIndex = -1;
@@ -237,6 +239,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const nextEvent = upcoming[0];
         if (nextEvent && byDateKey[nextEvent.date]) {
+            // Promote the next session as soon as the schedule has live dates.
+            const actions = document.querySelector('.intro .actions');
+            const [guides, workshops] = actions.children;
+            actions.prepend(workshops);
+            workshops.classList.add('action');
+            guides.classList.remove('action');
+            calendar.open = true;
+            const archive = document.querySelector('.archive-feature');
+            archive.textContent = 'Past workshop · The Aligned Reset →';
+            archive.className = 'archive-link';
+            listRoot.after(archive);
             renderSelected(nextEvent.date);
             const d = parseLocalDate(nextEvent.date);
             currentMonth = new Date(d.getFullYear(), d.getMonth(), 1);

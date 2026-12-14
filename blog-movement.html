@@ -82,7 +82,10 @@
                     <label for="minutes">Minutes per day</label>
                     <select id="minutes"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select>
                     <output for="minutes" role="status">Choose a day to see your total.</output>
-                    <button type="reset">Clear plan</button>
+                    <div class="plan-controls">
+                        <button class="action" id="print-plan" type="button" hidden>Print or save plan</button>
+                        <button type="reset">Clear plan</button>
+                    </div>
                 </form>
             </section>
             <script type="module" src="/planner.js"></script>
@@ -103,6 +106,24 @@
     </div>
 </article>
     </main>
+    <section class="plan-sheet">
+        <div class="sheet-heading">
+            <div>
+                <p class="kicker">Guttie Nutrition</p>
+                <h2>My week in <em>motion</em></h2>
+                <strong id="plan-total"></strong>
+            </div>
+            <img src="assets/guttie/hoops-hero.webp" alt="" width="116" height="116">
+        </div>
+        <p>Week of __________________________</p>
+        <table>
+            <thead><tr><th>Day</th><th>Minutes</th><th>Activity &amp; time</th><th>Done</th></tr></thead>
+            <tbody id="plan-days"></tbody>
+        </table>
+        <h3>What worked for me this week?</h3>
+        <div class="note-lines"></div>
+        <small>Guttie Nutrition · Weekly movement planner</small>
+    </section>
     <!-- include:footer -->
     <!-- include:policies -->
 </body>

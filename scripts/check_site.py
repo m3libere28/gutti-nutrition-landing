@@ -41,8 +41,8 @@ with sync_playwright() as pw:
             target=card.get_attribute('href')
             art=card.locator('img').get_attribute('src')
             assert cards.setdefault(target,art)==art, (path,target)
-        if p.locator('.guide-art img').count():
-            portraits[path.name]=p.locator('.guide-art img').get_attribute('src')
+        if p.locator('article .guide-art img').count():
+            portraits[path.name]=p.locator('article .guide-art img').get_attribute('src')
         mascots=p.locator('.guide-art img,.portrait img,.tile img,.duo img,.meet-guttie img,.coach img,.crew img,.stage img')
         for src,name,small in mascots.evaluate_all("imgs=>imgs.map(i=>[i.src,i.dataset.motion,!!i.closest('.tile,.meet-guttie')])"):
             assert name and f'/{name}-hero-' in src and src.endswith('.webp'),(path,src)
@@ -125,6 +125,8 @@ with sync_playwright() as pw:
         assert p.locator(f'#{key}-modal').is_visible()
         p.keyboard.press('Escape')
     assert not p.inner_text('#events-selected')
+    if not p.locator('.schedule-dates').evaluate('e=>e.open'):
+        p.click('.schedule-dates summary')
     month=p.inner_text('#events-month')
     p.click('#events-next')
     assert month!=p.inner_text('#events-month')
@@ -134,19 +136,36 @@ with sync_playwright() as pw:
     p.keyboard.press('ArrowRight')
     p.keyboard.press('Enter')
     assert p.locator('[aria-pressed=true]').inner_text()=='2'
+    p.keyboard.press('ArrowLeft')
+    p.keyboard.press('ArrowLeft')
+    assert month!=p.inner_text('#events-month')
+    p.keyboard.press('ArrowRight')
+    assert month==p.inner_text('#events-month')
+    assert p.evaluate('document.activeElement.innerText')=='1'
     p.goto(base+'resources.html')
+    for query,slug in [('picky eating','pediatric'), ('fitness','movement'), ('post-partum','fourth-trimester')]:
+        p.fill('#topic-search',query)
+        assert p.locator('.guide-card:visible').get_attribute('href')==f'blog-{slug}.html'
+    p.click('#clear-guides')
+    p.click('[data-filter=digestion]')
+    assert p.locator('.guide-card:visible').count()==2
     p.fill('#topic-search','bloating')
     assert 0<p.locator('.guide-card:visible').count()<7
     p.fill('#topic-search','zzzzzz')
     assert p.locator('.guide-card:visible').count()==0
-    p.fill('#topic-search','')
+    p.click('#clear-guides')
+    assert p.locator('#topic-search').evaluate('e=>e===document.activeElement')
     assert p.locator('.guide-card:visible').count()==7
     p.goto(base+'blog-movement.html')
     p.check('[value=Monday]')
     p.check('[value=Friday]')
     p.select_option('#minutes','15')
     assert '30 minutes' in p.inner_text('output')
+    assert p.locator('#print-plan').is_visible()
+    assert p.locator('#plan-days tr').count()==7
+    assert p.locator('#plan-days tr').nth(4).locator('td').nth(1).text_content()=='15'
     p.click('[type=reset]')
+    p.locator('#print-plan').wait_for(state='hidden')
     assert 'Choose' in p.inner_text('output')
     p.goto(base+'quiz.html')
     p.click('#start')
@@ -160,6 +179,7 @@ with sync_playwright() as pw:
             p.click('#next-btn')
         assert p.locator('#results').is_visible()
         link=urlparse(p.locator('#pick').get_attribute('href'))
+        assert p.locator('[data-guide]:visible').get_attribute('src')==portraits[link.path]
         assert link.path in targets and (not link.fragment or link.fragment in targets[link.path])
         p.click('#restart')
     # The characters are still on arrival, including during normal scrolling.

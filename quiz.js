@@ -6,7 +6,7 @@ const paths = {
     pregnancy: ['Pregnancy and postpartum', 'fertility', 'fourth-trimester'],
 };
 const guides = {
-    movement: ['Where does movement fit in your week?', 'planner', 'routine'],
+    movement: ['Where does movement fit in your week?', 'planner', 'guidelines'],
     bloating: ['Why do I feel bloated after eating?', 'meal-patterns', 'help'],
     sibo: ['What can a SIBO test tell you?', 'diagnosis', 'treatment'],
     pediatric: ['When a child says “no” to dinner', 'food-bridge', 'turn-the-table'],
@@ -14,6 +14,18 @@ const guides = {
     fertility: ['Fertility and the gut microbiome', 'estrobolome', 'steps-to-prep'],
     'fourth-trimester': ['Eating in the fourth trimester', 'meals', 'supplements'],
 };
+const prompts = {
+    movement: ['Where could a short walk fit into my week?', 'What kinds of movement would work with my current routine?'],
+    bloating: ['What did I notice after my last few meals?', 'Which changes in my symptoms should I bring up at a visit?'],
+    sibo: ['What does a breath test measure?', 'How would the test result change the next step?'],
+    pediatric: ['Which new food looks or feels like one my child already likes?', 'When would extra support at mealtimes help my child?'],
+    'mom-burnout': ['What tends to happen just before my energy dips?', 'Which patterns in my tiredness would be useful to track?'],
+    fertility: ['What do we actually know about gut bacteria and fertility?', 'Which supplement labels should I bring to a preconception visit?'],
+    'fourth-trimester': ['What meal could someone help me prepare this week?', 'What should I ask about my prenatal vitamin after birth?'],
+};
+function showArt(slug) {
+    for (const image of document.querySelectorAll('[data-guide]')) image.hidden = image.dataset.guide !== slug;
+}
 const answers = [];
 const form = document.querySelector('#questions');
 const intro = document.querySelector('#intro');
@@ -85,14 +97,16 @@ form.onsubmit = event => {
     link.textContent = length === 'short' ? 'Read the section →' : 'Read the guide →';
     const heading = document.querySelector('#res-title');
     heading.textContent = title;
-    document.querySelector('#res-desc').textContent =
-        (focus === 'clinical' ? 'Look for a question to ask at your next visit. ' : 'Find an example that fits your day. ') +
-        (goal === 'note' ? 'Write down one thing you’d like to remember.' : 'Bring it to your conversation with Emily.');
+    const prompt = prompts[slug][focus === 'clinical' ? 1 : 0];
+    const cue = goal === 'note' ? 'Jot this down as you read.' : 'Here’s a question to take to Emily.';
+    document.querySelector('#res-desc').textContent = cue + ' “' + prompt + '”';
+    showArt(slug);
     form.hidden = true;
     results.hidden = false;
     heading.focus();
 };
 document.querySelector('#restart').onclick = () => {
+    showArt('pediatric');
     answers.length = 0;
     step = 0;
     results.hidden = true;
