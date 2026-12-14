@@ -1,3 +1,4 @@
+@import url(./menu.css);
 /* --- CSS VARIABLES & RESET --- */
 :root {
     /* Brand Colors - Exact Match from App */
@@ -156,7 +157,7 @@ img {
 
 
 /* Mobile Utility to hide elements */
-@media (max-width: 1200px) {
+@media (max-width: 1024px) {
     .desktop-only {
         display: none !important;
     }

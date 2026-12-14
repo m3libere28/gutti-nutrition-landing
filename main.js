@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isWorkshopsPage = path.endsWith('/workshops.html') || path.endsWith('workshops.html');
 
         const desktopNav = document.querySelector('#navbar .nav-links');
-        if (desktopNav && !desktopNav.querySelector(`a.nav-link[href="${WORKSHOPS_HREF}"]`)) {
+        if (desktopNav && !desktopNav.querySelector('a[href="#events-workshops"]') && !desktopNav.querySelector(`a.nav-link[href="${WORKSHOPS_HREF}"]`)) {
             const link = document.createElement('a');
             link.href = WORKSHOPS_HREF;
             link.className = `nav-link${isWorkshopsPage ? ' active' : ''}`;
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileMenu && !mobileMenu.querySelector(`a.mobile-nav-link[href="${WORKSHOPS_HREF}"]`)) {
+        if (mobileMenu && !mobileMenu.querySelector('a[href="#events-workshops"]') && !mobileMenu.querySelector(`a.mobile-nav-link[href="${WORKSHOPS_HREF}"]`)) {
             const link = document.createElement('a');
             link.href = WORKSHOPS_HREF;
             link.className = `mobile-nav-link${isWorkshopsPage ? ' active' : ''}`;
@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentMonth = new Date(d.getFullYear(), d.getMonth(), 1);
                 renderCalendar();
                 renderSelected(ev.date);
-                document.getElementById('events-workshops')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.getElementById('events-workshops')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
             });
 
             actions.appendChild(cta);
@@ -362,47 +362,48 @@ document.addEventListener('DOMContentLoaded', () => {
         updateNavbarScrolled();
     }
 
-    // 0. Splash Screen Logic (Session Check)
-    const splashScreen = document.getElementById('splash-screen');
-    if (sessionStorage.getItem('gutti_visited') === 'true') {
-        if (splashScreen) splashScreen.style.display = 'none';
+    const services = document.querySelector('details.dropdown');
+    if (services) {
+        document.addEventListener('click', event => {
+            if (!services.contains(event.target)) services.open = false;
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && services.open) {
+                services.open = false;
+                services.querySelector('summary').focus();
+            }
+        });
     }
 
-    // 1. Mobile Menu Logic (Hamburger)
-    const initMobileMenu = () => {
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-
-        if (!mobileBtn || !mobileMenu) return;
-
-        // Clone to remove old listeners (idempotent)
-        const newBtn = mobileBtn.cloneNode(true);
-        mobileBtn.parentNode.replaceChild(newBtn, mobileBtn);
-
-        newBtn.addEventListener('click', (e) => {
-            e.stopPropagation(); // Stop bubbling
-            newBtn.classList.toggle('open');
-            mobileMenu.classList.toggle('open');
-
-            // Lock body scroll
-            const isOpen = mobileMenu.classList.contains('open');
-            document.body.style.overflow = isOpen ? 'hidden' : 'auto';
+    const toggle = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (toggle && menu) {
+        toggle.setAttribute('aria-controls', menu.id);
+        const setOpen = open => {
+            toggle.setAttribute('aria-expanded', String(open));
+            menu.inert = !open;
+            menu.classList.toggle('open', open);
+            toggle.classList.toggle('open', open);
+            document.body.classList.toggle('menu-open', open);
+        };
+        setOpen(false);
+        toggle.addEventListener('click', () => setOpen(menu.inert));
+        menu.addEventListener('click', event => {
+            if (event.target.closest('a')) setOpen(false);
         });
-
-        // Close on Link Click
-        if (mobileLinks) {
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    newBtn.classList.remove('open');
-                    mobileMenu.classList.remove('open');
-                    document.body.style.overflow = 'auto';
-                });
-            });
-        }
-    };
-
-    initMobileMenu();
+        document.addEventListener('keydown', event => {
+            if (!menu.inert && event.key === 'Escape') {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+        document.addEventListener('focusin', event => {
+            if (!menu.inert && !menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+        });
+        window.addEventListener('resize', () => {
+            if (!menu.inert && !toggle.offsetWidth) setOpen(false);
+        });
+    }
 
     // 3. Reveal Animations (Intersection Observer)
     const observerOptions = {
@@ -501,12 +502,12 @@ document.addEventListener('DOMContentLoaded', () => {
         anchor.addEventListener('click', function (e) {
             // Only if intended target exists on this page
             const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
+            if (targetId === '#' || anchor.classList.contains('skip')) return;
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
                 e.preventDefault();
                 targetElement.scrollIntoView({
-                    behavior: 'smooth'
+                    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
                 });
             }
         });

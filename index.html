@@ -13,7 +13,6 @@
         gtag('config', 'G-5KPBWJVEY0');
     </script>
 
-    <!-- Deployment Version: 2.3 (Polish) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guttie Nutrition | Personalized Gut Health Coaching in Florida & Online</title>
@@ -33,8 +32,11 @@
         rel="stylesheet">
 
 
-    <link rel="preload" as="image" href="assets/hero_plaza.jpg">
-
+    <link rel="canonical" href="https://www.guttienutrition.com/">
+    <meta property="og:title" content="Guttie Nutrition | Cut through the noise and eat with confidence.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.guttienutrition.com/">
+    <meta property="og:image" content="https://www.guttienutrition.com/assets/emily_profile_update.jpg">
 
     <script type="application/ld+json">
     {
@@ -64,7 +66,6 @@
           "geoRadius": "50000"
         }
       ],
-      "url": "https://www.guttienutrition.com",
       "sameAs": [
         "https://www.instagram.com/guttienutrition",
         "https://www.tiktok.com/@guttienutrition",
@@ -76,20 +77,23 @@
     <script type="module" src="/main.js"></script>
     <link rel="stylesheet" href="assets/css/main.css">
 
+    <link rel="stylesheet" href="assets/css/home.css">
 </head>
 
-<body>
+<body class="home">
+    <a class="skip" href="#content">Skip to content</a>
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-content container">
             <a href="index.html" class="brand" aria-label="Guttie Nutrition Homepage">
                 <img src="assets/logo.png" alt="Guttie Nutrition Logo" class="brand-logo">
-                <div>Guttie<span>Nutrition</span></div>
+                <div>Guttie <span>Nutrition</span></div>
             </a>
             <div class="desktop-only nav-links">
-                <a href="index.html" class="nav-link active">Home</a>
-                <div class="dropdown">
-                    <a href="#" class="nav-link">Services <span style="font-size: 0.8em;">▼</span></a>
+                <a href="#about" class="nav-link">Meet Emily</a>
+                <a href="#events-workshops" class="nav-link">Workshops</a>
+                <details class="dropdown">
+                    <summary class="nav-link">Services</summary>
                     <div class="dropdown-menu">
                         <a href="weight-management.html" class="dropdown-item">Weight Loss</a>
                         <a href="gut-health.html" class="dropdown-item">Gut Health</a>
@@ -98,11 +102,9 @@
                         <a href="wellness-coaching.html" class="dropdown-item">Wellness Coaching</a>
 
                     </div>
-                </div>
-                <a href="resources.html" class="nav-link">Resources</a>
-                <a href="quiz.html" class="btn btn-primary btn-liquid"
-                    style="padding: 10px 20px; font-size: 0.9rem;">Free Energy
-                    Audit</a>
+                </details>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="quiz.html" class="action">Free Nutrition Quiz</a>
             </div>
             <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
                 <span></span>
@@ -113,54 +115,81 @@
     </nav>
 
     <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay" id="mobile-menu">
+    <div class="mobile-menu-overlay" role="navigation" aria-label="Mobile" id="mobile-menu">
         <a href="index.html" class="mobile-nav-link active">Home</a>
         <a href="weight-management.html" class="mobile-nav-link">Weight Loss</a>
         <a href="gut-health.html" class="mobile-nav-link">Gut Health</a>
         <a href="raising-confident-eaters.html" class="mobile-nav-link">Picky Eaters</a>
         <a href="maternity-care.html" class="mobile-nav-link">Maternity Care</a>
         <a href="wellness-coaching.html" class="mobile-nav-link">Wellness Coaching</a>
-        <a href="resources.html" class="mobile-nav-link">Resources</a>
+        <a href="#about" class="mobile-nav-link">Meet Emily</a>
+        <a href="#events-workshops" class="mobile-nav-link">Workshops</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <a href="quiz.html" class="mobile-nav-link">Free Nutrition Quiz</a>
 
     </div>
 
-    <!-- Hero Section -->
-    <header class="hero">
-        <!-- Parallax Backgrounds -->
-        <div class="parallax-layer layer-bg" data-speed="0.2"></div>
-        <div class="parallax-layer" data-speed="0.4">
-            <div class="blob-1 blob"></div>
+    <main id="content" tabindex="-1">
+    <header class="intro">
+        <div>
+            <p class="eyebrow">Nutrition education</p>
+            <h1>Cut through the noise and <em>eat with confidence.</em></h1>
+            <div class="actions">
+                <a class="action" href="#events-workshops">Explore workshops <span aria-hidden="true">↓</span></a>
+                <a href="quiz.html">Take the free quiz</a>
+            </div>
         </div>
-        <div class="parallax-layer" data-speed="0.6">
-            <div class="blob blob-2"></div>
-        </div>
+        <figure>
+            <img src="assets/emily_profile_update_original.jpg" width="890" height="1024"
+                 fetchpriority="high" alt="Emily Torres-Medaglia">
+            <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="12">
+                <path d="M50 0v100M0 50h100M15 15l70 70M15 85l70-70"/>
+            </svg>
+            <figcaption>Emily Torres-Medaglia<small>Registered Dietitian Nutritionist</small></figcaption>
+        </figure>
+    </header>
 
+    <!-- Events & Workshops Section -->
+    <section id="events-workshops" class="section" style="background: white;">
         <div class="container">
-            <div class="hero-content">
-                <h1 class="colourful-text" style="text-shadow: 0 4px 6px rgba(0,0,0,0.1);">Cut through the noise and eat with confidence.</h1>
-                <p style="font-size: 1.35rem; font-weight: 500; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
-                    No more managing symptoms. It's time to thrive. Get started on your health journey today.
-                </p>
-                <div class="hero-btns">
-                    <a href="quiz.html" class="btn btn-pulse btn-primary btn-liquid">Take Nutrition Quiz Now</a>
-                    <a href="#pain-points" class="btn btn-secondary btn-liquid">Learn More</a>
+            <h2 class="reveal" style="text-align: center; margin-bottom: 20px;">Events &amp; Workshops</h2>
+            <p class="reveal"
+                style="text-align: center; max-width: 700px; margin: 0 auto 60px; color: var(--color-text-light);">
+                Join live sessions, workshops, and community events designed to support your gut health journey.
+            </p>
+
+            <div class="events-grid">
+                <div class="glass-card reveal events-calendar" style="padding: 24px;">
+                    <div class="events-calendar-header">
+                        <button type="button" class="btn btn-secondary btn-liquid events-calendar-nav" id="events-prev"
+                            aria-label="Previous month">&larr;</button>
+                        <div class="events-calendar-title" id="events-month" aria-live="polite"></div>
+                        <button type="button" class="btn btn-secondary btn-liquid events-calendar-nav" id="events-next"
+                            aria-label="Next month">&rarr;</button>
+                    </div>
+                    <div class="events-calendar-weekdays" aria-hidden="true">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+                    <div class="events-calendar-grid" id="events-calendar"></div>
+                    <div class="events-selected" id="events-selected" style="margin-top: 18px;"></div>
                 </div>
-                <div class="trust-signals"
-                    style="margin-top: 30px; opacity: 0; animation: fadeInSlideUp 1s ease forwards 0.8s; display: flex; justify-content: center; align-items: center; gap: 15px;">
-                    <img src="assets/rdn_badge.png" alt="Registered Dietitian Nutritionist"
-                        style="height: 80px; width: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">
-                    <span
-                        style="color: white; font-weight: 500; font-size: 0.9rem; background: rgba(0,0,0,0.2); padding: 5px 15px; border-radius: 20px; backdrop-filter: blur(5px);">Registered
-                        Dietitian Nutritionist</span>
+
+                <div class="glass-card reveal events-upcoming" style="padding: 24px; transition-delay: 0.2s;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
+                        <h3 style="margin: 0;">Upcoming</h3>
+                        <div style="color: var(--color-text-light); font-size: 0.9rem;">Scroll to explore</div>
+                    </div>
+                    <div class="events-list" id="events-list" style="margin-top: 18px;"></div>
                 </div>
             </div>
         </div>
-
-        <!-- Floating Hero Image -->
-        <div class="hero-visual parallax-layer" data-speed="-0.1">
-            <img src="assets/hero_plaza.jpg" alt="Guttie Nutrition Private Practice in Florida" class="hero-img-main">
-        </div>
-    </header>
+    </section>
 
     <!-- Pain Points Section (The Hook) -->
     <section id="pain-points" class="section" style="background: white;">
@@ -498,47 +527,7 @@
         </div>
     </section>
 
-    <!-- Events & Workshops Section -->
-    <section id="events-workshops" class="section" style="background: white;">
-        <div class="container">
-            <h2 class="reveal" style="text-align: center; margin-bottom: 20px;">Events &amp; Workshops</h2>
-            <p class="reveal"
-                style="text-align: center; max-width: 700px; margin: 0 auto 60px; color: var(--color-text-light);">
-                Join live sessions, workshops, and community events designed to support your gut health journey.
-            </p>
 
-            <div class="events-grid">
-                <div class="glass-card reveal events-calendar" style="padding: 24px;">
-                    <div class="events-calendar-header">
-                        <button type="button" class="btn btn-secondary btn-liquid events-calendar-nav" id="events-prev"
-                            aria-label="Previous month">&larr;</button>
-                        <div class="events-calendar-title" id="events-month" aria-live="polite"></div>
-                        <button type="button" class="btn btn-secondary btn-liquid events-calendar-nav" id="events-next"
-                            aria-label="Next month">&rarr;</button>
-                    </div>
-                    <div class="events-calendar-weekdays" aria-hidden="true">
-                        <div>Sun</div>
-                        <div>Mon</div>
-                        <div>Tue</div>
-                        <div>Wed</div>
-                        <div>Thu</div>
-                        <div>Fri</div>
-                        <div>Sat</div>
-                    </div>
-                    <div class="events-calendar-grid" id="events-calendar"></div>
-                    <div class="events-selected" id="events-selected" style="margin-top: 18px;"></div>
-                </div>
-
-                <div class="glass-card reveal events-upcoming" style="padding: 24px; transition-delay: 0.2s;">
-                    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
-                        <h3 style="margin: 0;">Upcoming</h3>
-                        <div style="color: var(--color-text-light); font-size: 0.9rem;">Scroll to explore</div>
-                    </div>
-                    <div class="events-list" id="events-list" style="margin-top: 18px;"></div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Testimonials -->
     <section id="testimonials" class="testimonials section">
@@ -634,6 +623,8 @@
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- Video Modal -->
     <div id="videoModal" class="video-modal" onclick="closeVideoModal()">
@@ -1209,36 +1200,6 @@
         </div>
     </div>
 
-    <!-- GLOBAL SCRIPTS -->
-
-
-    <!-- PAGE SPECIFIC LOGIC (Splash, Parallax) -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-
-            // 1. Parallax Effect
-            window.addEventListener('scroll', () => {
-                const scrolled = window.scrollY;
-                document.querySelectorAll('.parallax-layer').forEach(layer => {
-                    const speed = layer.getAttribute('data-speed');
-                    const yPos = -(scrolled * speed);
-                    layer.style.transform = `translateY(${yPos}px)`;
-                });
-            });
-
-            // 2. Hero Fade Out on Scroll
-            window.addEventListener('scroll', () => {
-                const scrolled = window.scrollY;
-                const heroVisual = document.querySelector('.hero-visual');
-                if (heroVisual) {
-                    // Start opacity at 1 (fully visible) and fade out
-                    const fadeOpacity = Math.max(0, 1 - (scrolled / 800));
-                    heroVisual.style.opacity = fadeOpacity;
-                }
-            });
-
-        });
-    </script>
 </body>
 
 </html>
