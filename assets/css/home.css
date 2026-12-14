@@ -37,7 +37,9 @@
     transform: rotate(9deg);
     transition: transform .24s;
 }
-.meet-guttie:hover, .meet-guttie:focus-visible { transform: rotate(2deg) scale(1.05); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    body:not(.motion-off) .meet-guttie:is(:hover,:focus-visible) { transform: rotate(2deg) scale(1.05); }
+}
 .meet-guttie img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; display: block; filter: drop-shadow(0 5px 5px #0e38262e); }
 .meet-guttie span {
     display: inline-block;

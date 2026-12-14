@@ -1,0 +1,119 @@
+// A short musical logo. Audio is created only on a deliberate sound request.
+function playChime() {
+    const context = new AudioContext();
+    const bus = context.createGain();
+    bus.gain.value = .19;
+    bus.connect(context.destination);
+    const start = context.currentTime;
+    function note(beat, pitch, volume, duration, glide = 1) {
+        const at = start + beat;
+        const voice = context.createOscillator();
+        const amp = context.createGain();
+        voice.frequency.setValueAtTime(pitch * glide, at);
+        voice.frequency.exponentialRampToValueAtTime(pitch, at + .07);
+        amp.gain.setValueAtTime(0, at);
+        amp.gain.linearRampToValueAtTime(volume, at + .009);
+        amp.gain.exponentialRampToValueAtTime(.0001, at + duration);
+        voice.connect(amp).connect(bus);
+        voice.start(at);
+        voice.stop(at + duration);
+    }
+    [392,494,587,659,784,988].forEach((pitch,i) => {
+        note(.21 + .085*i, pitch, .86, .46, .71);
+        note(.21 + .085*i, pitch*2, .14, .26);
+    });
+    for (const pitch of [196,294,392,494,587]) note(.87,pitch,.48,1.3,.96);
+    [587,784,988].forEach((pitch,i) => {
+        note(1.34+.23*i,pitch,.7,.9);
+        note(1.34+.23*i,pitch/4,.7,.65);
+    });
+    [196,294,392,494,587,784,1175,1568].forEach((pitch,i) => note(2.15+i*.046,pitch,.36,1.85));
+    return () => {
+        bus.gain.setTargetAtTime(0, context.currentTime, .02);
+        setTimeout(() => context.close(), 120);
+    };
+}
+
+export function initOpening() {
+    const template = document.getElementById('opening-art');
+    if (!template || !window.HTMLDialogElement?.prototype.showModal) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const replay = document.querySelector('.replay-opening');
+    const intro = template.content.querySelector('dialog');
+    const skip = intro.querySelector('.opening-skip');
+    const audio = intro.querySelector('.opening-audio');
+    const key = 'guttie-opening-v1';
+    let muted = true;
+    let stopChime;
+    let timer;
+    let returnFocus;
+
+    // Defer all the illustrations when a visitor has already seen the opening.
+    for (const img of intro.querySelectorAll('img')) img.loading = 'lazy';
+    document.body.append(intro);
+    replay.hidden = false;
+    audio.hidden = !window.AudioContext;
+
+    function silence() {
+        stopChime?.();
+        stopChime = null;
+        muted = true;
+        audio.classList.remove('sound-on');
+        audio.querySelector('span').textContent = 'Sound off';
+        audio.setAttribute('aria-label', 'Sound off. Replay intro with sound');
+    }
+
+    function finish() {
+        clearTimeout(timer);
+        silence();
+        document.documentElement.classList.remove('intro-active');
+        intro.classList.remove('leaving');
+        if (intro.open) intro.close();
+        if (returnFocus) replay.focus({preventScroll:true});
+    }
+
+    function exit() {
+        if (!intro.open || intro.classList.contains('leaving')) return;
+        if (reduced.matches) return finish();
+        clearTimeout(timer);
+        intro.classList.add('leaving');
+        timer = setTimeout(finish, 460);
+    }
+
+    function start(manual) {
+        returnFocus = manual;
+        for (const img of intro.querySelectorAll('img')) img.loading = 'eager';
+        document.documentElement.classList.add('intro-active');
+        intro.showModal();
+        try { sessionStorage.setItem(key, 'seen'); } catch { /* Optional. */ }
+        timer = setTimeout(exit, 4300);
+    }
+    audio.addEventListener('click', () => {
+        if (!muted) return silence();
+        if (intro.classList.contains('leaving')) return;
+        stopChime = playChime();
+        muted = false;
+        audio.classList.add('sound-on');
+        audio.querySelector('span').textContent = 'Sound on';
+        audio.setAttribute('aria-label', 'Sound on. Mute intro');
+        clearTimeout(timer);
+        for (const animation of intro.getAnimations({subtree:true})) animation.currentTime = 0;
+        timer = setTimeout(exit, 4300);
+    });
+    skip.addEventListener('click', finish);
+    intro.addEventListener('cancel', event => { event.preventDefault(); finish(); });
+    intro.addEventListener('wheel', event => {
+        if (!event.ctrlKey && Math.abs(event.deltaY) > 2) finish();
+    }, {passive:true});
+    intro.addEventListener('touchmove', finish, {passive:true});
+    intro.addEventListener('keydown', event => {
+        if (['ArrowDown', 'PageDown'].includes(event.key)) finish();
+    });
+    window.addEventListener('pagehide', () => { if (intro.open) finish(); });
+    reduced.addEventListener('change', () => { if (intro.open) finish(); });
+    replay.addEventListener('click', () => start(true));
+    if (document.documentElement.classList.contains('opening-pending')) {
+        document.documentElement.classList.remove('opening-pending');
+        start(false);
+    }
+}

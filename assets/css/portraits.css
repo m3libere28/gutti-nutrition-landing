@@ -32,11 +32,9 @@
     border-radius: 50%;
     filter: blur(7px);
 }
-@media (prefers-reduced-motion:no-preference) {
-    .portrait img { animation: settle .82s cubic-bezier(.2,.8,.24,1) both; }
-    @keyframes settle {
-        from { transform: translateY(-18px) rotate(4deg); }
-        58% { transform: translateY(5px) rotate(-1deg); }
-        to { transform: none; }
-    }
+[data-motion][role="button"]:focus-visible {
+    outline: 3px solid #aa4216;
+    outline-offset: 3px;
+    border-radius: 30%;
 }
+[data-motion][aria-disabled="false"] { cursor:pointer; }

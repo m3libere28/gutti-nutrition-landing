@@ -27,8 +27,90 @@
 }</script>
     <!-- include:head -->
     <link rel="stylesheet" href="/assets/css/home.css">
+    <link rel="stylesheet" href="/assets/css/opening.css">
+    <script>
+        // Paint the opening background before deferred scripts, without blocking a failed load.
+        if (!location.hash && window.HTMLDialogElement?.prototype.showModal) {
+            let seen = false;
+            try {
+                seen = sessionStorage.getItem('guttie-opening-v1') || localStorage.getItem('guttie-animation') === 'off';
+            } catch { /* Optional preference. */ }
+            if (new URLSearchParams(location.search).get('intro') === '1' ||
+                (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData)) {
+                document.documentElement.classList.add('opening-pending');
+                setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1600);
+            }
+        }
+    </script>
 </head>
 <body class="site home">
+<template id="opening-art">
+    <dialog id="opening" aria-label="Guttie Nutrition intro">
+        <div class="opening-world" aria-hidden="true">
+            <div class="sunrise"></div>
+            <svg class="ribbons" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+                <path d="M-50 -40H390C368 124 200 53 187 177S33 234 -50 365Z" fill="#9adf9e"/>
+                <path d="M-40 254C94 176 98 220 121 132S295 63 282 -22" stroke="#fff5c3" stroke-width="4"/>
+                <path d="M1445 353C1368 294 1332 326 1301 205S1103 137 1088 -20H1445Z" fill="#ffb582"/>
+                <path d="M1450 250Q1350 250 1337 176C1316 71 1160 117 1153 -22" stroke="#ffe096" stroke-width="5"/>
+                <path d="M-5 530C89 655 147 604 172 693C218 866 397 732 458 930H-5Z" fill="#ffa68b"/>
+                <path d="M-5 658C163 711 38 781 242 834Q332 859 313 926" stroke="#ffd99d" stroke-width="8"/>
+                <path d="M1450 511C1385 655 1278 562 1248 710S1018 745 987 924H1450Z" fill="#79d7b1"/>
+                <path d="M1460 646C1296 657 1396 778 1199 817Q1112 837 1102 934" stroke="#d3f684" stroke-width="7"/>
+            </svg>
+            <div class="harvest">
+                <img class="orange" src="assets/opening/orange.webp" alt="">
+                <img class="berry" src="assets/opening/berry.webp" alt="">
+                <img class="blue" src="assets/opening/blue.webp" alt="">
+                <img class="grapefruit" src="assets/opening/grapefruit.webp" alt="">
+                <img class="leaf-left" src="assets/opening/leaf.webp" alt="">
+                <img class="leaf-right" src="assets/opening/leaf.webp" alt="">
+                <img class="blue-small" src="assets/opening/blue.webp" alt="">
+            </div>
+            <svg class="doodles" viewBox="0 0 1400 850" preserveAspectRatio="none" fill="none" stroke="#fffdf3" stroke-width="6" stroke-linecap="round">
+                <path pathLength="1" d="M-8 500C66 501 186 351 158 333S78 461 261 396"/>
+                <path pathLength="1" d="M1415 379C1349 380 1231 558 1272 565S1347 440 1155 478"/>
+            </svg>
+            <div class="twinkles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="opening-mark">
+                <img class="peek" src="assets/guttie/wave-hero.webp" data-motion="wave" width="600" height="600" alt="">
+                <svg class="hello-rays" viewBox="0 0 100 80" fill="none" stroke="#246b51" stroke-width="8" stroke-linecap="round">
+                    <path pathLength="1" d="M21 43L9 16M45 40L55 7M65 58L93 44"/>
+                </svg>
+                <div class="gold">
+                <img src="assets/opening/letter-0.webp" width="567" height="750" alt="" style="left:1.57%;top:39.04%;width:31.85%;--n:0">
+                <img src="assets/opening/letter-1.webp" width="344" height="496" alt="" style="left:28.37%;top:52.42%;width:19.33%;--n:1">
+                <img src="assets/opening/letter-2.webp" width="291" height="613" alt="" style="left:45.28%;top:45.34%;width:16.35%;--n:2">
+                <img src="assets/opening/letter-3.webp" width="314" height="645" alt="" style="left:54.78%;top:43.76%;width:17.64%;--n:3">
+                <img src="assets/opening/letter-4.webp" width="229" height="632" alt="" style="left:67.36%;top:44.33%;width:12.87%;--n:4">
+                <img src="assets/opening/letter-5.webp" width="392" height="544" alt="" style="left:76.46%;top:49.94%;width:22.02%;--n:5">
+                </div>
+                <svg class="nutrition" viewBox="0 0 620 175" overflow="visible">
+                    <defs>
+                        <path id="baseline" d="M0 94 Q305 160 620 94"/>
+                        <text id="nutrition-type" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="118" letter-spacing="-3">
+                            <textPath href="#baseline" startOffset="50%">Nutrition</textPath>
+                        </text>
+                    </defs>
+                    <g stroke-linejoin="round" paint-order="stroke">
+                        <use href="#nutrition-type" stroke="#114031" stroke-width="29" fill="#114031" y="9"/>
+                        <use href="#nutrition-type" stroke="#fffbee" stroke-width="26" fill="#fffbee"/>
+                        <use href="#nutrition-type" fill="#176144"/>
+                    </g>
+                </svg>
+            </div>
+            <p class="slogan"><span>Eat well.</span> <span>Move more.</span> <span>Feel good.<svg viewBox="0 0 174 19"><path pathLength="1" d="M4 13Q94 -2 170 10" stroke="#ff8153" fill="none" stroke-width="7" stroke-linecap="round"/></svg></span></p>
+        </div>
+        <div class="opening-controls">
+            <button type="button" class="opening-skip" autofocus>Skip intro <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12H20M13 5L20 12L13 19"/></svg></button>
+            <button type="button" class="opening-audio" aria-label="Sound off. Replay intro with sound">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M3 9H7L12 5V19L7 15H3Z"/><path class="muted" d="M16 10L21 15M21 10L16 15"/><path class="audible" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg>
+                <span>Sound off</span>
+            </button>
+        </div>
+        <div class="opening-time" aria-hidden="true"></div>
+    </dialog>
+</template>
     <!-- include:navigation -->
     <main id="content" tabindex="-1">
 <header class="intro">
@@ -140,6 +222,7 @@
                 <img data-motion="emblem" src="assets/guttie/emblem-hero.webp" loading="lazy" alt="" width="640" height="640">
                 <span aria-hidden="true">▶ Watch with sound</span>
             </button>
+            <button class="replay-opening" type="button" hidden>↻ Replay intro</button>
         </div>
         <div>
         <a class="topic" href="gut-health.html">

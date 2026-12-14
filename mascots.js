@@ -1,66 +1,112 @@
-// The still and the transparent loop share the same first frame and dimensions.
+// Loop only during deliberate interaction. Keep the still as the initial source.
 export function initMascots() {
     const images = document.querySelectorAll('img[data-motion]');
     const control = document.querySelector('#motion-switch');
-    if (!images.length || !control || !('IntersectionObserver' in window)) return;
+    if (!images.length || !control) return;
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const key = 'guttie-animation';
-    const visible = new Set();
-    const stills = new Map();
-    const failed = new Set();
-    let choice;
-    try {
-        choice = localStorage.getItem(key);
-    } catch { /* Storage can be unavailable in private browsing. */ }
+    let disabled = false;
+    try { disabled = localStorage.getItem(key) === 'off'; } catch { /* Optional preference. */ }
+    const allowed = () => !disabled && !reduced.matches && !navigator.connection?.saveData;
+    let enabled = allowed();
+    const stops = [];
 
-    function defaultMotion() {
-        return !reduced.matches && !navigator.connection?.saveData;
+    function stopAll() {
+        for (const stop of stops) stop();
     }
-    let playing = choice === 'off' ? false : defaultMotion();
 
-    function update(img) {
-        const active = playing && !document.hidden && visible.has(img) && !failed.has(img);
-        const size = img.closest('.tile, .meet-guttie') && img.clientWidth <= 300 ? '-small' : '';
-        const url = active ? 'assets/motion/' + img.dataset.motion + size + '.webp' : stills.get(img);
-        if (img.getAttribute('src') !== url) img.setAttribute('src', url);
+    for (const img of images) {
+        const still = img.getAttribute('src');
+        const parent = img.closest('a,button');
+        const hover = img.closest('.tile,button') || img;
+        let timer;
+        let failed = false;
+
+        function stop() {
+            clearTimeout(timer);
+            if (img.getAttribute('src') !== still) img.setAttribute('src', still);
+        }
+        stops.push(stop);
+
+        function play() {
+            if (!enabled || document.hidden || failed) return;
+            clearTimeout(timer);
+            const small = img.closest('.tile,.meet-guttie,.opening-mark') && img.clientWidth <= 300;
+            const url = 'assets/motion/' + img.dataset.motion + (small ? '-small' : '') + '.webp';
+            if (img.getAttribute('src') !== url) img.setAttribute('src', url);
+        }
+
+        // Touchscreens can hold a portrait. Never consume a link or film tap.
+        hover.addEventListener('pointerenter', event => {
+            if (event.pointerType !== 'touch') play();
+        });
+        hover.addEventListener('pointerdown', event => {
+            if (event.pointerType === 'touch') play();
+        });
+        hover.addEventListener('pointerleave', stop);
+        hover.addEventListener('pointercancel', stop);
+        hover.addEventListener('pointerup', event => {
+            if (event.pointerType === 'touch') stop();
+        });
+
+        if (parent) {
+            parent.addEventListener('focus', () => {
+                if (parent.matches(':focus-visible')) play();
+            });
+            parent.addEventListener('blur', stop);
+            parent.addEventListener('click', stop);
+        } else if (!img.closest('[aria-hidden="true"]')) {
+            // A standalone illustration is also a short, keyboard-operated preview.
+            const description = img.alt || img.dataset.motion;
+            img.setAttribute('role', 'button');
+            img.setAttribute('aria-label', 'Animate Guttie · ' + description);
+            img.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    if (!event.repeat) img.click();
+                }
+            });
+            img.addEventListener('click', event => {
+                if (event.pointerType === 'mouse') return;
+                play();
+                timer = setTimeout(stop, 3200);
+            });
+            img.addEventListener('blur', stop);
+        }
+        img.addEventListener('error', () => {
+            if (img.getAttribute('src') === still) return;
+            failed = true;
+            stop();
+        });
     }
 
     function sync() {
-        const label = playing ? 'Pause Guttie animations' : 'Play Guttie animations';
+        const label = enabled ? 'Disable Guttie hover animations' : 'Enable Guttie hover animations';
         control.title = label;
         control.setAttribute('aria-label', label);
-        control.classList.toggle('paused', !playing);
-        images.forEach(update);
-    }
-
-    const observer = new IntersectionObserver(entries => {
-        for (const {target, isIntersecting} of entries) {
-            if (isIntersecting) visible.add(target);
-            else visible.delete(target);
-            update(target);
+        control.classList.toggle('paused', !enabled);
+        document.body.classList.toggle('motion-off', !enabled);
+        for (const img of images) {
+            if (img.getAttribute('role') !== 'button') continue;
+            img.tabIndex = enabled ? 0 : -1;
+            img.setAttribute('aria-disabled', String(!enabled));
         }
-    });
-    for (const img of images) {
-        stills.set(img, img.getAttribute('src'));
-        img.addEventListener('error', () => {
-            if (img.getAttribute('src') === stills.get(img)) return;
-            failed.add(img);
-            update(img);
-        });
-        observer.observe(img);
+        if (!enabled) stopAll();
     }
     control.addEventListener('click', () => {
-        playing = !playing;
-        choice = playing ? 'on' : 'off';
-        try { localStorage.setItem(key, choice); } catch { /* Page-only setting. */ }
+        enabled = !enabled;
+        disabled = !enabled;
+        try { localStorage.setItem(key, enabled ? 'on' : 'off'); } catch { /* Page only. */ }
         sync();
     });
     reduced.addEventListener('change', () => {
-        playing = choice !== 'off' && defaultMotion();
+        enabled = allowed();
         sync();
     });
-    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('blur', stopAll);
+    document.addEventListener('visibilitychange', stopAll);
+    document.addEventListener('close', stopAll, true);
     sync();
     control.hidden = false;
 }

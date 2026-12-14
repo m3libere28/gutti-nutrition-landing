@@ -145,7 +145,9 @@ body.menu-open, body:has(dialog[open]) { overflow: hidden; }
 .guide-card:nth-of-type(3) .tile, .guide-card:nth-of-type(6) .tile { background: #ffded4; }
 .guide-card:nth-of-type(4) .tile { background: #ffe4b2; }
 .tile img { width: 66%; height: auto; transition: transform .3s ease; object-fit: contain; aspect-ratio: 1; }
-.guide-card:hover img { transform: rotate(-5deg) scale(1.065); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    body:not(.motion-off) .guide-card .tile:hover img { transform: rotate(-5deg) scale(1.065); }
+}
 .guide-card:hover h3 { text-decoration: underline 1px; text-underline-offset: .14em; }
 .guide-card.featured {
     grid-column: 1 / -1;

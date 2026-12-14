@@ -75,6 +75,22 @@ with sync_playwright() as pw:
         assert obj.path[1:] in targets and (not obj.fragment or obj.fragment in targets[obj.path[1:]]),url
     print(len(targets),'pages,',len(links),'unique links',issues,flush=True)
     p.goto(base)
+    assert p.locator('#opening').is_hidden()  # reduced motion
+    p.emulate_media(reduced_motion='no-preference')
+    p.goto(base+'index.html#services')
+    assert p.locator('#opening').is_hidden()
+    p.goto(base)
+    assert p.locator('#opening').is_visible()
+    p.click('.opening-skip')
+    assert p.locator('#opening').is_hidden()
+    p.reload()
+    assert p.locator('#opening').is_hidden()
+    p.click('.replay-opening')
+    assert p.locator('#opening').is_visible()
+    p.keyboard.press('Escape')
+    assert p.locator('.replay-opening').evaluate('el => document.activeElement===el')
+    p.emulate_media(reduced_motion='reduce')
+    p.goto(base)
     # Both homepage entry points should open a captioned film with usable text links.
     for w,trigger in [(320,'.meet-guttie'), (1200,'.crew')]:
         p.set_viewport_size(dict(width=w,height=760))
@@ -146,16 +162,24 @@ with sync_playwright() as pw:
         link=urlparse(p.locator('#pick').get_attribute('href'))
         assert link.path in targets and (not link.fragment or link.fragment in targets[link.path])
         p.click('#restart')
-    # Reduced motion uses only stills until the visitor chooses otherwise.
+    # The characters are still on arrival, including during normal scrolling.
     p.goto(base+'raising-confident-eaters.html')
+    p.hover('[data-motion=jump]')
     assert not p.locator('img[src*="/motion/"]').count()
     p.emulate_media(reduced_motion='no-preference')
+    p.mouse.move(0,0)
+    assert not p.locator('img[src*="/motion/"]').count()
+    p.hover('[data-motion=jump]')
     p.wait_for_function("document.querySelector('[data-motion=jump]').currentSrc.endsWith('/motion/jump.webp')")
+    p.mouse.move(0,0)
+    p.wait_for_function("document.querySelector('[data-motion=jump]').currentSrc.includes('jump-hero-')")
     p.click('#motion-switch')
     p.goto(base+'gut-health.html')
-    assert p.locator('#motion-switch').get_attribute('aria-label')=='Play Guttie animations'
+    assert p.locator('#motion-switch').get_attribute('aria-label')=='Enable Guttie hover animations'
+    p.hover('[data-motion=spaghetti]')
     assert not p.locator('img[src*="/motion/"]').count()
     p.click('#motion-switch')
+    p.hover('[data-motion=spaghetti]')
     p.wait_for_function("document.querySelector('[data-motion=spaghetti]').currentSrc.endsWith('/motion/spaghetti.webp')")
     p.emulate_media(reduced_motion='reduce')
     p.wait_for_function("!document.querySelector('img[src*=\"/motion/\"]')")
