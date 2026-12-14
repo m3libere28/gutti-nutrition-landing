@@ -97,7 +97,7 @@ with sync_playwright() as pw:
         p.click(trigger)
         p.wait_for_function("""() => {
             const v = document.querySelector('#welcome video');
-            return v.readyState >= 2 && v.duration > 38 && v.duration < 40;
+            return v.readyState >= 2 && Math.abs(v.duration - 1260/24) < .1;
         }""")
         p.evaluate("document.querySelector('#welcome video').pause()")
         p.click('#welcome summary')
