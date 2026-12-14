@@ -39,11 +39,11 @@ with sync_playwright() as pw:
         # Keep each guide's illustration consistent across cards and article headers.
         for card in p.locator('.guide-card').all():
             target=card.get_attribute('href')
-            art=card.locator('img').get_attribute('src')
+            art=card.locator('img[data-motion]').get_attribute('src')
             assert cards.setdefault(target,art)==art, (path,target)
         if p.locator('article .guide-art img').count():
             portraits[path.name]=p.locator('article .guide-art img').get_attribute('src')
-        mascots=p.locator('.guide-art img,.portrait img,.tile img,.duo img,.meet-guttie img,.coach img,.crew img,.stage img')
+        mascots=p.locator('.guide-art img[data-motion],.portrait img[data-motion],.tile img,.duo img,.meet-guttie img,.coach img[data-motion],.crew img,.stage img,.sign-off img')
         for src,name,small in mascots.evaluate_all("imgs=>imgs.map(i=>[i.src,i.dataset.motion,!!i.closest('.tile,.meet-guttie')])"):
             assert name and f'/{name}-hero-' in src and src.endswith('.webp'),(path,src)
             for suffix in (['','-small'] if small else ['']):
@@ -62,6 +62,12 @@ with sync_playwright() as pw:
             p.set_viewport_size(dict(width=w,height=900))
             width=p.evaluate('document.documentElement.scrollWidth')
             if width>w:issues.append((path.name,'overflow',w,width))
+            if path.name=='index.html' and w<=760:
+                for selector in ('.events-grid', '.profile'):
+                    assert p.locator(selector).evaluate("""grid => {
+                        const [first,second] = grid.children;
+                        return second.getBoundingClientRect().top >= first.getBoundingClientRect().bottom;
+                    }"""), (selector,w)
             if w in [1440,390] and shots:
                 p.screenshot(path=f'{shots}/{path.stem}-{w}.png')
             if os.getenv('AXE') and w in [1440,320]:
@@ -189,10 +195,20 @@ with sync_playwright() as pw:
     p.emulate_media(reduced_motion='no-preference')
     p.mouse.move(0,0)
     assert not p.locator('img[src*="/motion/"]').count()
+    assert p.locator('.audio-toggle').get_attribute('aria-pressed')=='false'
+    p.click('.audio-toggle')
+    assert p.locator('footer .effects').get_attribute('aria-pressed')=='true'
+    p.click('.audio-toggle')
+    p.hover('[data-motion=perch]')
+    p.wait_for_function("document.querySelector('[data-motion=perch]').currentSrc.endsWith('/motion/perch.webp')")
+    p.mouse.move(0,0)
+    original=p.locator('.strand path').get_attribute('d')
     p.hover('[data-motion=jump]')
     p.wait_for_function("document.querySelector('[data-motion=jump]').currentSrc.endsWith('/motion/jump.webp')")
+    p.wait_for_function("d=>document.querySelector('.strand path').getAttribute('d')!==d",arg=original)
     p.mouse.move(0,0)
     p.wait_for_function("document.querySelector('[data-motion=jump]').currentSrc.includes('jump-hero-')")
+    p.wait_for_function("d=>document.querySelector('.strand path').getAttribute('d')===d",arg=original)
     p.click('#motion-switch')
     p.goto(base+'gut-health.html')
     assert p.locator('#motion-switch').get_attribute('aria-label')=='Enable Guttie hover animations'

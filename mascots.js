@@ -1,3 +1,5 @@
+import { connectTitle, setupEffects } from './gestures.js';
+
 // Loop only during deliberate interaction. Keep the still as the initial source.
 export function initMascots() {
     const images = document.querySelectorAll('img[data-motion]');
@@ -11,6 +13,11 @@ export function initMascots() {
     const allowed = () => !disabled && !reduced.matches && !navigator.connection?.saveData;
     let enabled = allowed();
     const stops = [];
+    connectTitle();
+    const sound = setupEffects();
+    document.querySelector('.gel')?.addEventListener('pointerenter', () => {
+        if (enabled) sound('jelly');
+    });
 
     function stopAll() {
         for (const stop of stops) stop();
@@ -34,7 +41,10 @@ export function initMascots() {
             clearTimeout(timer);
             const small = img.closest('.tile,.meet-guttie,.opening-mark') && img.clientWidth <= 300;
             const url = 'assets/motion/' + img.dataset.motion + (small ? '-small' : '') + '.webp';
-            if (img.getAttribute('src') !== url) img.setAttribute('src', url);
+            if (img.getAttribute('src') !== url) {
+                img.setAttribute('src', url);
+                if (!img.closest('#opening')) sound(img.dataset.motion);
+            }
         }
 
         // Touchscreens can hold a portrait. Never consume a link or film tap.
