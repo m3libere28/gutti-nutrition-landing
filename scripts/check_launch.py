@@ -1,0 +1,71 @@
+"""Verify first paint and fallback for cold starts in phone browser contexts."""
+import asyncio
+import os
+from playwright.async_api import async_playwright
+
+base = os.environ.get('SITE_URL', 'http://127.0.0.1:4186/').rstrip('/') + '/'
+
+
+async def check(browser, device, scenario):
+    p = await browser.new_page(**device)
+    p.set_default_timeout(6500)
+    legacy = []
+    errors = []
+    p.on('pageerror', lambda error: errors.append(str(error)))
+
+    async def route(request):
+        url = request.request.url
+        if not url.startswith(base):
+            return await request.abort()
+        if 'splash.mp4' in url:
+            legacy.append(url)
+        if 'letter-1-' in url:
+            if scenario == 'missing':
+                return await request.abort()
+            await asyncio.sleep(3 if scenario == 'stalled' else .55)
+        await request.continue_()
+
+    await p.route('**/*', route)
+    await p.add_init_script("""
+        Object.defineProperty(navigator, 'standalone', {value:true});
+        window.launches = [];
+        const show = HTMLDialogElement.prototype.showModal;
+        HTMLDialogElement.prototype.showModal = function () {
+            if (this.id === 'opening') {
+                launches.push([...this.querySelectorAll('img')].every(i => i.complete && i.naturalWidth));
+            }
+            return show.call(this);
+        };
+    """)
+    try:
+        await p.goto(base + '?intro=1', wait_until='domcontentloaded')
+        if scenario == 'delayed':
+            await p.wait_for_selector('#opening[open]')
+            assert await p.evaluate('launches') == [True]
+            await p.tap('.opening-skip')
+            # A normal visit in this session must not replay the forced intro.
+            await p.goto(base)
+            await p.wait_for_timeout(300)
+            assert await p.evaluate('launches') == []
+        else:
+            await p.wait_for_selector('.founder', state='visible')
+            await p.wait_for_load_state('load')
+            await p.wait_for_timeout(300)
+            assert await p.evaluate('launches') == []
+        assert not await p.locator('#opening').is_visible()
+        assert not legacy and not errors, (legacy, errors)
+    finally:
+        await p.close()
+
+
+async def main():
+    async with async_playwright() as pw:
+        for engine, name in [(pw.webkit, 'iPhone 13'), (pw.chromium, 'Pixel 5')]:
+            browser = await engine.launch()
+            await asyncio.gather(*(check(browser, pw.devices[name], scenario)
+                                   for scenario in ('delayed', 'missing', 'stalled')))
+            print(name, 'passed delayed, missing and stalled artwork checks', flush=True)
+            await browser.close()
+
+
+asyncio.run(main())

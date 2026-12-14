@@ -4,10 +4,6 @@
     font-size:.94rem; text-decoration:underline; text-underline-offset:4px;
 }
 html.intro-active { overflow:hidden; }
-html.opening-pending::after {
-    content:""; position:fixed; z-index:100; inset:0; pointer-events:none;
-    background:radial-gradient(ellipse at 50% 43%,#fffdef 9%,#fff5b8 51%,#ffdb86 98%);
-}
 #opening {
     --cream:#fffae5;
     --spring:cubic-bezier(.18,.83,.33,1.3);
@@ -23,6 +19,10 @@ html.opening-pending::after {
 }
 .opening-world, .sunrise, .ribbons, .harvest, .twinkles, .doodles {
     position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+    .opening-world { animation:opening-reveal .18s ease-out both; }
+    @keyframes opening-reveal { from { opacity:0; } }
 }
 .sunrise {
     background:repeating-conic-gradient(from 6deg at 50% 44%, #fffef366 0 8deg, transparent 8deg 20deg);

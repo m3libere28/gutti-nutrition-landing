@@ -47,9 +47,12 @@ export function initOpening() {
     let stopChime;
     let timer;
     let returnFocus;
+    let request = 0;
+    const root = document.documentElement;
+    const images = Array.from(intro.querySelectorAll('img'));
 
     // Defer all the illustrations when a visitor has already seen the opening.
-    for (const img of intro.querySelectorAll('img')) img.loading = 'lazy';
+    for (const img of images) img.loading = 'lazy';
     document.body.append(intro);
     replay.hidden = false;
     audio.hidden = !window.AudioContext;
@@ -64,9 +67,10 @@ export function initOpening() {
     }
 
     function finish() {
+        request++;
         clearTimeout(timer);
         silence();
-        document.documentElement.classList.remove('intro-active');
+        root.classList.remove('opening-pending', 'intro-active');
         intro.classList.remove('leaving');
         if (intro.open) intro.close();
         if (returnFocus) replay.focus({preventScroll:true});
@@ -80,11 +84,28 @@ export function initOpening() {
         timer = setTimeout(finish, 460);
     }
 
-    function start(manual) {
-        returnFocus = manual;
-        for (const img of intro.querySelectorAll('img')) img.loading = 'eager';
-        document.documentElement.classList.add('intro-active');
-        intro.showModal();
+    async function start(manual) {
+        // Decode the selected picture sources together before starting the CSS timeline.
+        // If the head timeout has already revealed the page, never cover it again.
+        const current = ++request;
+        const deadline = setTimeout(() => {
+            if (request === current) finish();
+        }, 2400);
+        try {
+            for (const img of images) img.loading = 'eager';
+            await Promise.all(images.map(img => img.decode()));
+            if (request !== current || (!manual && !root.classList.contains('opening-pending'))) return;
+            if (document.hidden || document.querySelector('dialog[open]')) return;
+            returnFocus = manual;
+            intro.showModal();
+            root.classList.add('intro-active');
+        } catch {
+            // A missing image or unsupported dialog must not block the homepage.
+            return;
+        } finally {
+            clearTimeout(deadline);
+            if (request === current) root.classList.remove('opening-pending');
+        }
         try { sessionStorage.setItem(key, 'seen'); } catch { /* Optional. */ }
         timer = setTimeout(exit, 4300);
     }
@@ -109,11 +130,8 @@ export function initOpening() {
     intro.addEventListener('keydown', event => {
         if (['ArrowDown', 'PageDown'].includes(event.key)) finish();
     });
-    window.addEventListener('pagehide', () => { if (intro.open) finish(); });
+    window.addEventListener('pagehide', finish);
     reduced.addEventListener('change', () => { if (intro.open) finish(); });
     replay.addEventListener('click', () => start(true));
-    if (document.documentElement.classList.contains('opening-pending')) {
-        document.documentElement.classList.remove('opening-pending');
-        start(false);
-    }
+    if (root.classList.contains('opening-pending')) start(false);
 }

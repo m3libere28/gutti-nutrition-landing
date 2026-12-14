@@ -30,7 +30,8 @@ export function initMascots() {
     function updateVisible() {
         if (!automatic()) return;
         const dialog = document.querySelector('dialog[open]');
-        const blocked = document.hidden || !enabled || document.body.classList.contains('menu-open');
+        const blocked = document.hidden || !enabled || document.body.classList.contains('menu-open') ||
+            document.documentElement.classList.contains('opening-pending');
         for (const [img, actor] of actors) {
             if (blocked || !visible.has(img) || (dialog && !dialog.contains(img))) actor.stop();
             else actor.schedule();
@@ -187,6 +188,7 @@ export function initMascots() {
         sync();
     });
     const overlays = new MutationObserver(updateVisible);
+    overlays.observe(document.documentElement, { attributes:true, attributeFilter:['class'] });
     overlays.observe(document.body, { attributes:true, attributeFilter:['class'] });
     for (const dialog of document.querySelectorAll('dialog')) {
         overlays.observe(dialog, { attributes:true, attributeFilter:['open'] });

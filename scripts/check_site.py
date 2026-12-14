@@ -62,6 +62,16 @@ with sync_playwright() as pw:
             p.set_viewport_size(dict(width=w,height=900))
             width=p.evaluate('document.documentElement.scrollWidth')
             if width>w:issues.append((path.name,'overflow',w,width))
+            if path.name=='index.html':
+                assert p.locator('.gathering').evaluate("""strip => {
+                    const box = strip.getBoundingClientRect();
+                    const photos = Array.from(strip.querySelectorAll('img'), img => img.getBoundingClientRect())
+                        .filter(r => r.width > 0);
+                    return photos.length === (innerWidth <= 760 ? 2 : 3)
+                        && Math.abs(photos[0].left - box.left) < 1
+                        && Math.abs(photos[photos.length - 1].right - box.right) < 1
+                        && photos.every(r => r.top === box.top && r.height === box.height);
+                }"""), ('workshop photos', w)
             if path.name=='index.html' and w<=760:
                 for selector in ('.events-grid', '.profile'):
                     assert p.locator(selector).evaluate("""grid => {
@@ -86,13 +96,15 @@ with sync_playwright() as pw:
     p.goto(base+'index.html#services')
     assert p.locator('#opening').is_hidden()
     p.goto(base)
-    assert p.locator('#opening').is_visible()
+    p.locator('#opening[open]').wait_for(timeout=3000)
+    assert p.locator('#opening img').evaluate_all('imgs=>imgs.every(img=>img.complete && img.naturalWidth)')
+    assert p.locator('link[rel=manifest]').get_attribute('href')=='/manifest.json'
     p.click('.opening-skip')
     assert p.locator('#opening').is_hidden()
     p.reload()
     assert p.locator('#opening').is_hidden()
     p.click('.replay-opening')
-    assert p.locator('#opening').is_visible()
+    p.locator('#opening[open]').wait_for(timeout=3000)
     p.keyboard.press('Escape')
     assert p.locator('.replay-opening').evaluate('el => document.activeElement===el')
     p.emulate_media(reduced_motion='reduce')

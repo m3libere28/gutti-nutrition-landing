@@ -151,6 +151,7 @@
 .events-day[aria-current] { text-decoration: underline 2px; text-underline-offset:4px; }
 
 .gathering { display:grid; grid-template-columns:1.2fr .66fr 1fr; gap:8px; background:var(--paper); }
+.gathering picture.responsive { display:block; min-width:0; }
 .gathering .story-photo { border-radius:0; height:clamp(165px,21vw,360px); aspect-ratio:auto; object-position:50% 51%; }
 .gathering picture:first-child .story-photo { object-position:50% 42%; }
 .field-notes { position:relative; }
@@ -171,8 +172,9 @@
 .byline img { border-radius:50%; object-fit:cover; width:64px; height:64px; }
 .contact { position:relative; border-radius:52% 44% 0 0 / 32px 32px 0 0; }
 @media(max-width:760px) {
-    .gathering { grid-template-columns:1.45fr 1fr; gap:5px; }
-    .gathering picture:last-child .story-photo { display:none; }
+    .gathering { grid-template-columns:2fr 1fr; gap:5px; }
+    .gathering .story-photo { height:clamp(142px,44vw,240px); }
+    .gathering picture.responsive:last-child { display:none; }
     .profile figure.coach { width:min(83%,345px); margin:auto; }
     .profile { gap:46px; }
     .topics .crew { width:min(245px,100%); margin:auto; }
