@@ -129,6 +129,10 @@
 .events-selected-header { font-weight:700; }
 .profile { grid-template-columns: .87fr 1.13fr; }
 .profile p { margin-bottom:18px; }
+.coach-name, .credentials { display:inline-block; }
+.profile .kicker { padding-left:24px; text-indent:-24px; }
+.profile .credentials { text-indent:0; }
+.professional-title { color:var(--leaf); font-weight:700; line-height:1.4; text-wrap:balance; }
 
 .profile figure { max-width:430px; transform:rotate(-3deg); }
 .profile figure.coach { transform: none; }
@@ -169,6 +173,7 @@
 .topic > span:last-child { font-size:1.32rem; }
 .topic:hover span:last-child { transform:rotate(24deg); }
 .byline { display:inline-flex; align-items:center; gap:15px; font-size:1rem; }
+.byline .credentials { display:block; font-size:.9em; }
 .byline img { border-radius:50%; object-fit:cover; width:64px; height:64px; }
 .contact { position:relative; border-radius:52% 44% 0 0 / 32px 32px 0 0; }
 @media(max-width:760px) {
@@ -262,6 +267,10 @@
     .topic { gap:14px; }
 }
 .byline img { flex:none; }
+@media (max-width:350px) {
+    .byline { gap:10px; font-size:.95rem; }
+    .byline img { width:48px; height:48px; }
+}
 @media (pointer:coarse) {
     .replay-opening,.meet-guttie span { min-height:44px; }
 }
