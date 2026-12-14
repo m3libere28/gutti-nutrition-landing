@@ -1,10 +1,12 @@
 {
     "name": "Guttie Nutrition",
     "short_name": "Guttie",
-    "start_url": ".",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
     "display": "standalone",
-    "background_color": "#ffffff",
-    "theme_color": "#ffffff",
+    "background_color": "#fff5b8",
+    "theme_color": "#fffbef",
     "icons": [
         {
             "src": "/assets/guttie-icon.png",

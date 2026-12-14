@@ -29,10 +29,33 @@
     "logo": "https://www.guttienutrition.com/assets/guttie-emblem.png"
   }
 }</script>
+    <style>
+        html.opening-pending { background:#fff5b8; }
+        html.opening-pending body { visibility:hidden; }
+    </style>
+    <script>
+        // Paint the opening background before deferred scripts, without blocking a failed load.
+        if (!location.hash && window.HTMLDialogElement?.prototype.showModal) {
+            let seen = false;
+            try {
+                seen = sessionStorage.getItem('guttie-opening-v1') || localStorage.getItem('guttie-animation') === 'off';
+            } catch { /* Optional preference. */ }
+            if (new URLSearchParams(location.search).get('intro') === '1' ||
+                  (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+                   !navigator.connection?.saveData && !['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType))) {
+                document.documentElement.classList.add('opening-pending');
+                setTimeout(() => document.documentElement.classList.remove('opening-pending'), 2400);
+            }
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fffbef">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Guttie">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" sizes="64x64" href="/assets/guttie-wave.png">
-    <link rel="apple-touch-icon" href="/assets/guttie-icon.png">
+    <link rel="apple-touch-icon" href="/assets/guttie-icon.png?v=4">
     <link rel="preload" href="/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Google tag (gtag.js) -->
@@ -49,24 +72,9 @@
         }
     </script>
 
-    <script>
-        // Paint the opening background before deferred scripts, without blocking a failed load.
-        if (!location.hash && window.HTMLDialogElement?.prototype.showModal) {
-            let seen = false;
-            try {
-                seen = sessionStorage.getItem('guttie-opening-v1') || localStorage.getItem('guttie-animation') === 'off';
-            } catch { /* Optional preference. */ }
-            if (new URLSearchParams(location.search).get('intro') === '1' ||
-                  (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-                   !navigator.connection?.saveData && !['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType))) {
-                document.documentElement.classList.add('opening-pending');
-                setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1600);
-            }
-        }
-    </script>
-  <script type="module" crossorigin src="/assets/main-BOV0wEGe.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-CsUafu5o.css">
-  <link rel="stylesheet" crossorigin href="/assets/main-DnzqCq0C.css">
+  <script type="module" crossorigin src="/assets/main-S6dTfViN.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CXvh5Gv_.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-D71f8B0d.css">
 </head>
 <body class="site home">
 <template id="opening-art">
