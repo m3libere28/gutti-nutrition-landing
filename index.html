@@ -79,30 +79,6 @@
 </head>
 
 <body>
-    <script>
-        // Immediate check to prevent flash of splash screen
-        if (sessionStorage.getItem('gutti_visited') === 'true') {
-            document.write('<style>#splash-screen { display: none !important; }</style>');
-        }
-    </script>
-
-    <!-- Splash Screen -->
-    <div id="splash-screen">
-        <div class="splash-video-container">
-            <video class="splash-video" autoplay muted loop playsinline>
-                <source src="assets/splash.mp4" type="video/mp4">
-            </video>
-        </div>
-        <div class="splash-content">
-            <button id="enter-btn" class="splash-btn btn btn-primary btn-liquid"
-                style="position: relative; z-index: 10; cursor: pointer;"
-                onclick="document.getElementById('splash-screen').classList.add('hidden'); setTimeout(function(){document.getElementById('splash-screen').style.display='none'}, 800); sessionStorage.setItem('gutti_visited', 'true');"
-                aria-label="Enter Guttie Nutrition Website">
-                Enter Site
-            </button>
-        </div>
-    </div>
-
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-content container">
@@ -1260,34 +1236,6 @@
                     heroVisual.style.opacity = fadeOpacity;
                 }
             });
-
-            // 3. Splash Screen Logic
-            const splash = document.getElementById('splash-screen');
-            const enterBtn = document.getElementById('enter-btn');
-
-            if (splash && enterBtn) {
-                // Check if user has already visited (Session based)
-                if (sessionStorage.getItem('gutti_visited')) {
-                    splash.style.display = 'none';
-                }
-
-                const hideSplash = () => {
-                    splash.classList.add('hidden');
-                    sessionStorage.setItem('gutti_visited', 'true');
-
-                    // Remove from DOM after transition to allow clicking elements behind it
-                    setTimeout(() => {
-                        splash.style.display = 'none';
-                    }, 1000);
-                };
-
-                enterBtn.addEventListener('click', hideSplash);
-
-                // Allow clicking strictly on the background to enter as well (usability)
-                splash.addEventListener('click', (e) => {
-                    if (e.target === splash) hideSplash();
-                });
-            }
 
         });
     </script>
