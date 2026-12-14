@@ -121,79 +121,6 @@
 
 
 
-        /* --- HERO SECTION (Adjusted for Fixed Nav) --- */
-        .hero {
-            position: relative;
-            height: 90vh;
-            min-height: 700px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            overflow: hidden;
-            margin-bottom: var(--section-padding);
-            margin-top: 0;
-            /* Index has padding-top 80px, but this hero is full screen. */
-        }
-
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        .hero-bg img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            /* Filter for brand integration */
-            filter: brightness(0.9);
-        }
-
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            /* Darker overlay for White Text readability */
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.8) 100%);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 900px;
-            padding: 0 20px;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            font-weight: 700;
-            letter-spacing: -1px;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            color: white;
-            /* Explicitly White */
-        }
-
-        .hero p {
-            font-size: 1.4rem;
-            margin-bottom: 40px;
-            font-weight: 500;
-            opacity: 0.95;
-            color: white;
-            /* Explicitly White */
-        }
-
-
-
         /* --- SECTION 1: EMPATHY HOOK --- */
         .section-empathy {
             padding: var(--section-padding) 0;
@@ -598,15 +525,6 @@
             }
 
             /* Typography Adjustments */
-            .hero h1 {
-                font-size: 2.5rem !important;
-            }
-
-            .hero p {
-                font-size: 1.1rem !important;
-                padding: 0 10px;
-            }
-
             .section-header h2 {
                 font-size: 2rem !important;
             }
@@ -618,6 +536,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="assets/css/listen.css">
 </head>
 
 <body>
@@ -668,35 +587,22 @@
     </div>
 
 
-    <!-- HERO SECTION -->
-    <header class="hero"
-        style="min-height: 80vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-
-        <!-- Video Background -->
-        <video autoplay muted loop playsinline class="hero-video"
-            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
-            <!-- PLACEHOLDER: Replace 'assets/wellness_hero.mp4' with your actual video file -->
-            <source src="assets/wellness_hero.mp4" type="video/mp4">
-        </video>
-
-        <!-- Dark Overlay (Adjust opacity to make text readable) -->
-        <div class="hero-overlay"
-            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1;">
+    <header class="listening">
+        <div>
+            <h1>Your Personal Filter for <em>Nutrition Noise.</em></h1>
+            <p>Real science, tailored to you. No trends, no fear-mongering.</p>
+            <a href="mailto:foodasmedicine@guttienutrition.com">Book Your Strategy Session</a>
         </div>
-
-        <div class="container" style="position: relative; z-index: 2; text-align: center;">
-            <div class="reveal">
-                <h1 style="font-size: 3.5rem; margin-bottom: 20px; letter-spacing: -1px; color: white;">Your Personal
-                    Filter for <br><span style="color: var(--color-primary-light);">Nutrition Noise.</span></h1>
-                <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto 40px; color: rgba(255,255,255,0.95);">
-                    Real science, tailored to you. No trends, no fear-mongering.
-                </p>
-                <a href="mailto:foodasmedicine@guttienutrition.com" class="btn btn-primary btn-liquid">Book Your
-                    Strategy
-                    Session</a>
-            </div>
-        </div>
+        <video id="listen" width="1920" height="1080" muted playsinline loop controls preload="none"
+            aria-label="Purple Guttie dances in headphones between two speakers"
+            poster="assets/guttie/listen.webp" src="assets/guttie/listen.mp4"></video>
     </header>
+    <script>
+        const dance = document.querySelector('#listen');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        if (!reduced.matches) dance.play().catch(() => { /* Use native play control. */ });
+        reduced.addEventListener('change', () => { if (reduced.matches) dance.pause(); });
+    </script>
 
     <!-- SECTION 1: EMPATHY HOOK (Clearing the Fog) -->
     <section class="section" style="background: white; padding: 120px 0;">
@@ -724,7 +630,7 @@
                 </h3>
                 <p style="margin-top: 20px; font-weight: 500;">It is time to stop outsourcing your health to algorithms
                     and start trusting science.</p>
-                <img src="assets/wellness_guttie_selfie.png" alt="Wellness Coaching for Nutrition & Lifestyle Balance"
+                <img src="assets/guttie/wave.webp" loading="lazy" alt=""
                     style="max-width: 180px; display: block; margin: 30px auto 0; mix-blend-mode: multiply; opacity: 0.9;">
             </div>
         </div>
@@ -749,7 +655,7 @@
                         style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 4px solid var(--color-secondary);">
                         <p style="font-weight: 600;">We move beyond "Good vs. Bad" food labels.</p>
                     </div>
-                    <img src="assets/wellness_guttie_phone.png" alt="Confused about Nutrition Trends? Guttie Can Help"
+                    <img src="assets/guttie/heart.webp" loading="lazy" alt=""
                         style="display: block; margin: 40px auto 0; max-width: 220px; mix-blend-mode: multiply;">
                 </div>
 
@@ -862,7 +768,7 @@
                         I teach you how to spot a fad. You will learn to look at a headline and ask, "Is this a clinical
                         study, or is this marketing?" empowering you to navigate the grocery store with confidence.
                     </p>
-                    <img src="assets/wellness_guttie_mic.png" alt="Evidence-Based Nutrition Advice You Can Trust"
+                    <img src="assets/guttie/food.webp" loading="lazy" alt=""
                         style="max-width: 150px; margin-top: 20px; mix-blend-mode: multiply;">
                 </div>
             </div>
@@ -1058,23 +964,6 @@
             </div>
         </div>
     </div>
-
-    <!-- SCRIPTS -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Fade In Animation for Header
-            const heroContent = document.querySelector('.hero-content');
-            if (heroContent) {
-                heroContent.style.opacity = 0;
-                setTimeout(() => {
-                    heroContent.style.opacity = 1;
-                    heroContent.style.transform = 'translateY(0)';
-                }, 300);
-            }
-        });
-    </script>
-
-
 
     <!-- Medical Disclaimer Modal -->
     <div id="disclaimer-modal" class="modal">

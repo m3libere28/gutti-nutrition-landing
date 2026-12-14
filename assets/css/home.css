@@ -69,8 +69,71 @@
 .intro em { color: #296a53; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 30px; }
 .intro figure { position: relative; width: 95%; justify-self: center; }
-.intro img { display: block; width: 100%; height: auto; border-radius: 50% 50% 6px 6px; }
-.intro svg { position: absolute; width: 24%; top: 5%; right: 0; color: #ff8555; transform: rotate(12deg); }
+.intro figure > img { display: block; width: 100%; height: auto; border-radius: 50% 50% 6px 6px; }
+/* A single invitation to play, independent of navigation. */
+.meet-guttie {
+    position: absolute;
+    top: -12%;
+    right: -7%;
+    width: clamp(112px, 36%, 164px);
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transform: rotate(9deg);
+    transition: transform .24s;
+}
+.meet-guttie:hover, .meet-guttie:focus-visible { transform: rotate(2deg) scale(1.05); }
+.meet-guttie img { width: 100%; height: auto; display: block; filter: drop-shadow(0 5px 5px #0e38262e); }
+.meet-guttie span {
+    display: inline-block;
+    position: relative;
+    top: -14px;
+    background: var(--ink);
+    color: white;
+    padding: 8px 11px;
+    font: bold clamp(.71rem, 1vw, .88rem) var(--font-body);
+    border-radius: 30px;
+}
+#welcome { margin: auto; width: min(94vw, 125vh, 1080px); border: none; background: var(--ink); border-radius: 22px; }
+#welcome::backdrop { background: #051d19cc; }
+#welcome video { display: block; width: 100%; height: auto; }
+#welcome button, .crew span {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    color: white;
+    background: var(--ink);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.8rem;
+}
+.home .service-card { padding: 20px 20px 32px; border: 1px solid #163e3426; box-shadow: none; }
+.home .service-card > :is(h3,p,span) { margin-inline: 8px; }
+.crew {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    border: none;
+    background: #e6f4ce;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+button.crew { cursor: pointer; }
+.crew span { font-size: 1rem; line-height: 44px; }
+.service-card:nth-child(2) .crew { background: #fff0d6; }
+.service-card:nth-child(3) .crew { background: #dff3fa; }
+.service-card:nth-child(4) .crew { background: #f0e9fa; }
+.service-card:nth-child(5) .crew { background: #ffe6e3; }
+.service-card:nth-child(6) .crew { background: #fff2c6; }
+.crew img { width: 190px; max-width: 100%; height: auto; margin: 0 auto 10px; transition: transform .25s; }
+@media (prefers-reduced-motion: no-preference) {
+    .service-card:is(:hover, :focus-within) .crew img { transform: translateY(-4px) rotate(-4deg); }
+}
 .intro figcaption {
     position: absolute;
     bottom: 5%;
@@ -84,7 +147,7 @@
 .home #events-workshops { background: #e9f1df !important; }
 .home #events-workshops h2 { font: normal clamp(2.2rem,4vw,4rem)/1.1 Georgia,serif; letter-spacing: -.04em; }
 @media (max-width: 740px) {
-    .intro { grid-template-columns: 1fr; gap: 36px; padding: 110px 22px 48px; }
+    .intro { grid-template-columns: 1fr; gap: 56px; padding: 110px 22px 48px; }
     .intro h1 { font-size: clamp(2.65rem, 11vw, 4.5rem); margin: 18px 0 26px; }
     .intro figure { width: min(90%, 370px); }
     .actions { gap: 16px; }

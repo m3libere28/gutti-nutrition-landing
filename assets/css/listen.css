@@ -1,0 +1,35 @@
+#navbar, #navbar.scrolled { background: #fffaf0; padding: 12px 0; }
+#navbar .nav-link, #navbar .brand, #navbar .brand span { color: #143f36 !important; text-shadow: none; }
+#navbar .mobile-menu-btn span { background: #143f36; }
+.listening {
+    display: grid;
+    grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: center;
+    background: #143f36;
+    padding: clamp(148px, 13vw, 210px) max(6vw, (100vw - 1320px)/2) clamp(58px, 7vw, 120px);
+}
+.listening h1 {
+    color: #fffaf0;
+    font: normal clamp(3rem, 5.2vw, 5.4rem)/1 Georgia, serif;
+    letter-spacing: -.05em;
+}
+.listening em { color: #d7ed83; }
+.listening p { font-size: 1.2rem; color: #fffaf0; margin: 24px 0 30px; }
+.listening a {
+    display: inline-block;
+    background: #d7ed83;
+    border-radius: 40px;
+    color: #143f36;
+    padding: 14px 22px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+.listening a:hover { background: #fffaf0; }
+#listen { width: 100%; height: auto; border-radius: 22px; }
+@media (max-width: 860px) {
+    .listening { grid-template-columns: 100%; padding-block: 124px 38px; gap: 34px; }
+    #navbar .brand { font-size: 1.15rem; gap: 6px; }
+    #navbar .brand-logo { width: 44px; }
+}
