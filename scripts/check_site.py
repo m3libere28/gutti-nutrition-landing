@@ -19,6 +19,8 @@ base=f'http://127.0.0.1:{server.server_port}/'
 issues=[]
 targets={}
 links=set()
+portraits={}
+cards={}
 shots=os.getenv('SHOTS')
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel=os.getenv('BROWSER','msedge'))
@@ -30,6 +32,19 @@ with sync_playwright() as pw:
     for path in sorted(Path('.').glob('*.html')):
         p.goto(base+path.name)
         assert p.locator('h1').count()==1,path
+        p.evaluate("""async() => Promise.all(Array.from(document.images, img => {
+            img.loading = 'eager';
+            return img.decode();
+        }))""")
+        # Keep each guide's illustration consistent across cards and article headers.
+        for card in p.locator('.guide-card').all():
+            target=card.get_attribute('href')
+            art=card.locator('img').get_attribute('src')
+            assert cards.setdefault(target,art)==art, (path,target)
+        if p.locator('.guide-art img').count():
+            portraits[path.name]=p.locator('.guide-art img').get_attribute('src')
+        for src in p.locator('.guide-art img,.portrait img,.tile img,.duo img,.meet-guttie img,.coach img').evaluate_all('imgs=>imgs.map(img=>img.src)'):
+            assert '-hero-' in src and src.endswith('.webp'),(path,src)
         ids=p.locator('[id]').evaluate_all('list=>list.map(x=>x.id)')
         assert len(set(ids))==len(ids),path
         targets[path.name]=ids
@@ -48,6 +63,8 @@ with sync_playwright() as pw:
                 if w==1440: p.add_script_tag(path=os.environ['AXE'])
                 result=p.evaluate("""async()=> (await axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary])""")
                 if result:issues.append((path.name,w,'axe',result))
+    for guide,art in cards.items():
+        assert portraits[guide]==art,(guide,art)
     for url in links:
         obj=urlparse(url)
         assert obj.path[1:] in targets and (not obj.fragment or obj.fragment in targets[obj.path[1:]]),url
