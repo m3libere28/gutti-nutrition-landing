@@ -43,8 +43,13 @@ with sync_playwright() as pw:
             assert cards.setdefault(target,art)==art, (path,target)
         if p.locator('.guide-art img').count():
             portraits[path.name]=p.locator('.guide-art img').get_attribute('src')
-        for src in p.locator('.guide-art img,.portrait img,.tile img,.duo img,.meet-guttie img,.coach img').evaluate_all('imgs=>imgs.map(img=>img.src)'):
-            assert '-hero-' in src and src.endswith('.webp'),(path,src)
+        mascots=p.locator('.guide-art img,.portrait img,.tile img,.duo img,.meet-guttie img,.coach img,.crew img,.stage img')
+        for src,name,small in mascots.evaluate_all("imgs=>imgs.map(i=>[i.src,i.dataset.motion,!!i.closest('.tile,.meet-guttie')])"):
+            assert name and f'/{name}-hero-' in src and src.endswith('.webp'),(path,src)
+            for suffix in (['','-small'] if small else ['']):
+                file=Path('assets/motion') / f'{name}{suffix}.webp'
+                with file.open('rb') as asset:
+                    assert b'ANIM' in asset.read(100),file
         ids=p.locator('[id]').evaluate_all('list=>list.map(x=>x.id)')
         assert len(set(ids))==len(ids),path
         targets[path.name]=ids
@@ -122,6 +127,19 @@ with sync_playwright() as pw:
         link=urlparse(p.locator('#pick').get_attribute('href'))
         assert link.path in targets and (not link.fragment or link.fragment in targets[link.path])
         p.click('#restart')
+    # Reduced motion uses only stills until the visitor chooses otherwise.
+    p.goto(base+'raising-confident-eaters.html')
+    assert not p.locator('img[src*="/motion/"]').count()
+    p.emulate_media(reduced_motion='no-preference')
+    p.wait_for_function("document.querySelector('[data-motion=jump]').currentSrc.endsWith('/motion/jump.webp')")
+    p.click('#motion-switch')
+    p.goto(base+'gut-health.html')
+    assert p.locator('#motion-switch').get_attribute('aria-label')=='Play Guttie animations'
+    assert not p.locator('img[src*="/motion/"]').count()
+    p.click('#motion-switch')
+    p.wait_for_function("document.querySelector('[data-motion=spaghetti]').currentSrc.endsWith('/motion/spaghetti.webp')")
+    p.emulate_media(reduced_motion='reduce')
+    p.wait_for_function("!document.querySelector('img[src*=\"/motion/\"]')")
     browser.close()
 server.shutdown()
 assert not issues,issues

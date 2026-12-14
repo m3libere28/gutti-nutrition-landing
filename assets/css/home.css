@@ -49,23 +49,6 @@
     font: bold clamp(.71rem, 1vw, .88rem) var(--font-body);
     border-radius: 30px;
 }
-#welcome { margin: auto; width: min(94vw, 125vh, 1080px); border: none; background: var(--ink); border-radius: 22px; }
-#welcome::backdrop { background: #051d19cc; }
-#welcome video { display: block; width: 100%; height: auto; }
-#welcome button, .crew span {
-    position: absolute;
-    right: 12px;
-    top: 12px;
-    z-index: 1;
-    width: 44px;
-    height: 44px;
-    color: white;
-    background: var(--ink);
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1.8rem;
-}
 .intro figcaption {
     position: absolute;
     bottom: 5%;
@@ -76,9 +59,17 @@
     font: italic 1.45rem Georgia, serif;
 }
 .intro small { display: block; font: bold .8rem/1.65 var(--font-body); }
-.crew { display:block; position: relative; max-width: 360px; margin-top:28px; }
-.crew img { display:block; height:auto; border-radius: 20px; }
-.crew span { font-size: 1.05rem; }
+.crew { display:grid; justify-items:center; width:min(262px,100%); margin-top:10px; }
+.crew img { display:block; height:auto; filter: drop-shadow(0 10px 8px #6930041f); }
+.crew span {
+    display:inline-flex;
+    padding:9px 16px;
+    background:var(--ink);
+    color:white;
+    font-size:.92rem;
+    border-radius:28px;
+    margin-top:-12px;
+}
 .shelf .line { padding-top:58px; }
 .schedule em { color:var(--leaf); }
 .events-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }

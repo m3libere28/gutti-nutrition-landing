@@ -1,7 +1,9 @@
 import { events as EVENTS, upcomingEvents, registrationOpen } from './events.js';
+import { initMascots } from './mascots.js';
 
 // main.js - Global Logic (Mobile Menu, Modals)
 document.addEventListener('DOMContentLoaded', () => {
+    initMascots();
 
     const PRACTICE_BETTER_BOOKINGS_URL = 'https://guttienutrition.practicebetter.io/#/693701654a4220bc75135fe0/bookings?step=services';
 
@@ -303,16 +305,6 @@ document.addEventListener('DOMContentLoaded', () => {
             film.pause();
             film.currentTime = 0;
         });
-    }
-
-    const dance = document.querySelector('#listen');
-    if (dance) {
-        const play = document.querySelector('.listen-play');
-        play.hidden = false;
-        play.addEventListener('click', () => {
-            dance.play().then(() => dance.focus()).catch(() => { play.hidden = true; });
-        });
-        dance.addEventListener('play', () => { play.hidden = true; });
     }
 
     document.querySelectorAll('[data-policy]').forEach(button => {

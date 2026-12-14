@@ -38,12 +38,16 @@
             <a href="mailto:foodasmedicine@guttienutrition.com">Ask about coaching</a>
         </div>
         <div class="stage">
-            <video id="listen" width="1920" height="1080" playsinline controls loop preload="none"
-                aria-label="Purple Guttie sings into a microphone to an instrumental groove"
-                poster="assets/guttie/listen.webp" src="assets/guttie/listen.mp4"></video>
-            <button type="button" class="listen-play" hidden aria-controls="listen">▶ Play with sound</button>
+            <img data-motion="singer" src="assets/guttie/singer-hero.webp" alt="Purple Guttie singing into a microphone" width="640" height="640">
+            <button type="button" class="listen-play" data-show-film aria-haspopup="dialog">▶ Watch with sound</button>
         </div>
     </header>
+    <dialog id="welcome" aria-label="Guttie sings along">
+        <form method="dialog"><button aria-label="Close animation" autofocus>×</button></form>
+        <video id="listen" width="1920" height="1080" playsinline controls loop preload="none"
+            aria-label="Purple Guttie sings into a microphone to an instrumental groove"
+            poster="assets/guttie/listen.webp" src="assets/guttie/listen.mp4"></video>
+    </dialog>
 <section id="approach" class="band">
     <div class="site-width two">
         <div>
