@@ -43,6 +43,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 [hidden] { display: none !important; }
 img,video { max-width: 100%; }
+picture.responsive { display:contents; }
 .site-width { width: min(1152px, 100% - var(--gutter) * 2); margin-inline: auto; }
 .split, .two, .events-grid {
     display: grid;
@@ -114,7 +115,7 @@ details[open] summary::after { content: ' −'; }
 .mobile-menu-btn, .mobile-menu-overlay { display: none; }
 body.menu-open, body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 1024px) {
-    #motion-switch { margin-left:auto; margin-right:10px; }
+    #motion-switch { margin-left:auto; }
     .site-links { display: none; }
     .mobile-menu-btn { display: grid; align-content: center; width: 44px; height: 44px; gap: 6px; justify-content: center; }
     .mobile-menu-btn span { background: var(--ink); width: 29px; height: 3px; border-radius: 3px; }
@@ -186,7 +187,6 @@ body.menu-open, body:has(dialog[open]) { overflow: hidden; }
 .featured h3 { font-size: clamp(2.1rem,3.8vw,3.4rem); }
 .featured span { display: inline-block; font-weight: 700; border-bottom: 1px solid; margin-top: 20px; }
 @media (max-width:680px) {
-    #motion-switch { width:36px; height:36px; margin-right:5px; }
     .guide-card.featured { grid-template-columns: 1fr; }
     .featured .tile img { width: min(80%,210px); }
 }

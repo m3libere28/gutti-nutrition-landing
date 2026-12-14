@@ -100,11 +100,11 @@
 .archive-feature .archive-link { margin-bottom:0; }
 .archive-feature:hover .archive-link { text-decoration-thickness:2px; }
 .reset-art { position:relative; aspect-ratio:2/3; }
-.reset-art > * { position:absolute; width:124%; max-width:none; }
+.reset-art :is(svg,img) { position:absolute; width:124%; max-width:none; }
 .reset-art svg { top:-20%; }
-.reset-art img:nth-of-type(1) { top:15%; transform:rotate(-18deg); }
-.reset-art img:nth-of-type(2) { width:80%; top:-16%; left:23%; transform:rotate(24deg); }
-.reset-art img:nth-of-type(3) { width:57%; top:73%; left:5%; }
+.reset-art picture:nth-of-type(1) img { top:15%; transform:rotate(-18deg); }
+.reset-art picture:nth-of-type(2) img { width:80%; top:-16%; left:23%; transform:rotate(24deg); }
+.reset-art picture:nth-of-type(3) img { width:57%; top:73%; left:5%; }
 .schedule-dates { border-top:1px solid var(--line); margin-top:20px; }
 .schedule-dates summary { display:flex; justify-content:space-between; align-items:center; font-weight:700; cursor:pointer; padding:10px 0; }
 .schedule-dates summary::after { font-size:1.45rem; }
@@ -152,7 +152,7 @@
 
 .gathering { display:grid; grid-template-columns:1.2fr .66fr 1fr; gap:8px; background:var(--paper); }
 .gathering .story-photo { border-radius:0; height:clamp(165px,21vw,360px); aspect-ratio:auto; object-position:50% 51%; }
-.gathering .story-photo:first-child { object-position:50% 42%; }
+.gathering picture:first-child .story-photo { object-position:50% 42%; }
 .field-notes { position:relative; }
 .field-notes .sprig { width:26%; left:1%; top:1%; transform:rotate(-30deg); }
 .field-notes .story-photo { height:auto; aspect-ratio:1.06; border-radius:50% 50% 12% 12%; object-position:45% center; }
@@ -172,7 +172,7 @@
 .contact { position:relative; border-radius:52% 44% 0 0 / 32px 32px 0 0; }
 @media(max-width:760px) {
     .gathering { grid-template-columns:1.45fr 1fr; gap:5px; }
-    .gathering .story-photo:last-child { display:none; }
+    .gathering picture:last-child .story-photo { display:none; }
     .profile figure.coach { width:min(83%,345px); margin:auto; }
     .profile { gap:46px; }
     .topics .crew { width:min(245px,100%); margin:auto; }

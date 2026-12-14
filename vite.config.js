@@ -1,8 +1,16 @@
 import { defineConfig } from 'vite'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { basename, resolve } from 'path'
 
-// https://vite.dev/config/
+// Emit the phone source before the fallback so the browser downloads only one.
+const phoneImages = new Set(readdirSync(resolve(__dirname, 'assets/phone')))
+function responsiveImages(html) {
+  return html.replace(/<img\b[^>]*\bsrc="assets\/[\w-]+\/([\w-]+\.webp)"[^>]*>/g, (img, file) => {
+    if (!phoneImages.has(file)) return img
+    return `<picture class="responsive"><source media="(max-width: 600px)" srcset="assets/phone/${file}">${img}</picture>`
+  })
+}
+
 export default defineConfig({
   base: '/',
   plugins: [{
@@ -11,11 +19,12 @@ export default defineConfig({
       order: 'pre',
       handler(html, { filename }) {
         const page = basename(filename)
-        return html.replace(/<!-- include:(navigation|head|footer|policies) -->/g, (_, name) => {
+        const document = html.replace(/<!-- include:(navigation|head|footer|policies) -->/g, (_, name) => {
           let fragment = readFileSync(resolve(__dirname, 'partials', name + '.html'), 'utf8')
           if (page === 'index.html') fragment = fragment.replaceAll('index.html#', '#')
           return fragment.replaceAll('href="' + page + '"', 'aria-current="page" href="' + page + '"')
         })
+        return responsiveImages(document)
       },
     },
   }],

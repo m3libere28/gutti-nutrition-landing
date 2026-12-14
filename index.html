@@ -40,7 +40,8 @@
                 seen = sessionStorage.getItem('guttie-opening-v1') || localStorage.getItem('guttie-animation') === 'off';
             } catch { /* Optional preference. */ }
             if (new URLSearchParams(location.search).get('intro') === '1' ||
-                (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData)) {
+                  (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+                   !navigator.connection?.saveData && !['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType))) {
                 document.documentElement.classList.add('opening-pending');
                 setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1600);
             }

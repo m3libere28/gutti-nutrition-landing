@@ -132,16 +132,20 @@ footer .foot-grid { padding-bottom:0; }
     .nav-content .brand { font-size:1.22rem; }
 }
 @media (max-width:1024px) {
-    #motion-switch { margin-right:0; }
-    .audio-toggle { margin-right:8px; }
+    #motion-switch, .audio-toggle, .mobile-menu-btn { width:44px; height:44px; flex-shrink:0; }
+    .audio-toggle { margin-inline:7px; }
+    .nav-content .brand { min-width:0; }
+    .nav-content .brand img { flex:none; }
 }
 @media (max-width:680px) {
-    .audio-toggle { width:36px; height:36px; margin-right:5px; }
     .field-notes .story-photo { aspect-ratio:.96; }
 }
-@media (max-width:380px) {
+@media (max-width:410px) {
     .nav-content { width:calc(100% - 24px); }
     .nav-content .brand { font-size:1rem; gap:4px; }
     .nav-content .brand img { width:38px; }
-    .audio-toggle { margin-left:4px; margin-right:0; }
+    .audio-toggle { margin-inline:5px; }
+}
+@media (max-width:350px) {
+    .nav-content .brand span { display:block; }
 }

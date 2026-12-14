@@ -89,7 +89,7 @@ html.opening-pending::after {
     transform-origin:50% 90%;
     animation:gumdrop .73s calc(var(--n)*85ms) both;
 }
-.gold img:nth-child(even) { z-index:1; }
+.gold picture:nth-child(even) img { z-index:1; }
 @keyframes gumdrop {
     0% { opacity:0; transform:translateY(-80%) scale(.3,.5) rotate(-13deg); }
     24% { opacity:1; }
@@ -161,7 +161,7 @@ html.opening-pending::after {
 }
 @media (max-height:520px) and (orientation:landscape) {
     .berry, .orange { top:17%; }
-    .opening-controls button { font-size:.8rem; min-height:36px; padding:6px 12px; }
+    .opening-controls button { font-size:.8rem; padding:6px 12px; }
     .opening-time { bottom:3%; height:3px; }
     .slogan { font-size:4.9vh; top:82%; }
 }

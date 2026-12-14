@@ -28,6 +28,7 @@ export function initMascots() {
         const parent = img.closest('a,button');
         const hover = img.closest('.tile,.topic,.next-story,button') || img;
         let timer;
+        let lastPointer;
         let failed = false;
 
         function stop() {
@@ -39,7 +40,10 @@ export function initMascots() {
         function play() {
             if (!enabled || document.hidden || failed) return;
             clearTimeout(timer);
-            const small = img.closest('.tile,.mini-scene,.next-story,.meet-guttie,.opening-mark') && img.clientWidth <= 300;
+            const preview = img.closest('.tile,.mini-scene,.next-story,.meet-guttie,.opening-mark');
+            const compact = img.closest('.portrait') && (matchMedia('(max-width: 500px)').matches ||
+                ['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType));
+            const small = (preview && img.clientWidth <= 300) || compact;
             const url = 'assets/motion/' + img.dataset.motion + (small ? '-small' : '') + '.webp';
             if (img.getAttribute('src') !== url) {
                 img.setAttribute('src', url);
@@ -52,6 +56,7 @@ export function initMascots() {
             if (event.pointerType !== 'touch') play();
         });
         hover.addEventListener('pointerdown', event => {
+            lastPointer = event.pointerType;
             if (event.pointerType === 'touch') play();
         });
         hover.addEventListener('pointerleave', stop);
@@ -78,7 +83,8 @@ export function initMascots() {
                 }
             });
             img.addEventListener('click', event => {
-                if (event.pointerType === 'mouse') return;
+                // WebKit can label the click following a touch as a mouse click.
+                if (event.pointerType === 'mouse' && lastPointer !== 'touch') return;
                 play();
                 timer = setTimeout(stop, 3200);
             });
