@@ -1,9 +1,24 @@
 import { defineConfig } from 'vite'
-import { resolve } from 'path'
+import { readFileSync } from 'node:fs'
+import { basename, resolve } from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
   base: '/',
+  plugins: [{
+    name: 'site-partials',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, { filename }) {
+        const page = basename(filename)
+        return html.replace(/<!-- include:(navigation|head|footer|policies) -->/g, (_, name) => {
+          let fragment = readFileSync(resolve(__dirname, 'partials', name + '.html'), 'utf8')
+          if (page === 'index.html') fragment = fragment.replaceAll('index.html#', '#')
+          return fragment.replaceAll('href="' + page + '"', 'aria-current="page" href="' + page + '"')
+        })
+      },
+    },
+  }],
   build: {
     rollupOptions: {
       input: {
@@ -18,6 +33,7 @@ export default defineConfig({
         blogTemplate: resolve(__dirname, 'blog-template.html'),
         check: resolve(__dirname, 'check.html'),
         checkStatus: resolve(__dirname, 'check_status.html'),
+        movement: resolve(__dirname, 'blog-movement.html'),
         blogBloating: resolve(__dirname, 'blog-bloating.html'),
         blogMetabolism: resolve(__dirname, 'blog-metabolism.html'),
         blogPediatric: resolve(__dirname, 'blog-pediatric.html'),

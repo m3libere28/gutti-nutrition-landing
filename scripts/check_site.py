@@ -1,0 +1,111 @@
+"""Run after npm run build with Python Playwright and Edge or Chromium available."""
+import os
+from pathlib import Path
+import threading
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+from urllib.parse import urlparse
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+    def handle(self):
+        try: super().handle()
+        except ConnectionError: pass
+
+os.chdir(Path(__file__).resolve().parents[1] / 'dist')
+server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
+issues=[]
+targets={}
+links=set()
+shots=os.getenv('SHOTS')
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(channel=os.getenv('BROWSER','msedge'))
+    p=browser.new_page(reduced_motion='reduce')
+    p.set_default_timeout(4000)
+    p.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+    p.on('pageerror',lambda e: issues.append((p.url,str(e))))
+    p.on('response',lambda r:issues.append((r.url,r.status)) if r.status>=400 else None)
+    for path in sorted(Path('.').glob('*.html')):
+        p.goto(base+path.name)
+        assert p.locator('h1').count()==1,path
+        ids=p.locator('[id]').evaluate_all('list=>list.map(x=>x.id)')
+        assert len(set(ids))==len(ids),path
+        targets[path.name]=ids
+        for href in p.locator('a').evaluate_all('list=>list.map(x=>x.href)'):
+            if href.startswith(base):links.add(href)
+        assert p.locator('a[href^="mailto:"]').count()
+        assert p.locator('a[href="https://my.practicebetter.io/"]').count()
+        assert not p.locator('a[href*="buy.stripe"]').count()
+        for w in [1440,1025,768,390,320]:
+            p.set_viewport_size(dict(width=w,height=900))
+            width=p.evaluate('document.documentElement.scrollWidth')
+            if width>w:issues.append((path.name,'overflow',w,width))
+            if w in [1440,390] and shots:
+                p.screenshot(path=f'{shots}/{path.stem}-{w}.png')
+            if os.getenv('AXE') and w in [1440,320]:
+                if w==1440: p.add_script_tag(path=os.environ['AXE'])
+                result=p.evaluate("""async()=> (await axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary])""")
+                if result:issues.append((path.name,w,'axe',result))
+    for url in links:
+        obj=urlparse(url)
+        assert obj.path[1:] in targets and (not obj.fragment or obj.fragment in targets[obj.path[1:]]),url
+    print(len(targets),'pages,',len(links),'unique links',issues,flush=True)
+    p.goto(base)
+    p.click('#mobile-menu-btn')
+    assert p.locator('#mobile-menu a').first.is_visible()
+    p.keyboard.press('Escape')
+    assert p.locator('#mobile-menu-btn').get_attribute('aria-expanded')=='false'
+    p.set_viewport_size(dict(width=1200,height=820))
+    p.focus('summary')
+    p.keyboard.press('Enter')
+    p.keyboard.press('Tab')
+    assert p.locator('.dropdown-item').first.evaluate('e=>e===document.activeElement')
+    p.keyboard.press('Escape')
+    for key in ['privacy','terms','disclaimer']:
+        p.click(f'[data-policy={key}]')
+        assert p.locator(f'#{key}-modal').is_visible()
+        p.keyboard.press('Escape')
+    assert not p.inner_text('#events-selected')
+    month=p.inner_text('#events-month')
+    p.click('#events-next')
+    assert month!=p.inner_text('#events-month')
+    p.click('#events-prev')
+    p.locator('button.events-day').first.click()
+    assert p.locator('[aria-pressed=true]').count()==1
+    p.keyboard.press('ArrowRight')
+    p.keyboard.press('Enter')
+    assert p.locator('[aria-pressed=true]').inner_text()=='2'
+    p.goto(base+'resources.html')
+    p.fill('#topic-search','bloating')
+    assert 0<p.locator('.guide-card:visible').count()<7
+    p.fill('#topic-search','zzzzzz')
+    assert p.locator('.guide-card:visible').count()==0
+    p.fill('#topic-search','')
+    assert p.locator('.guide-card:visible').count()==7
+    p.goto(base+'blog-movement.html')
+    p.check('[value=Monday]')
+    p.check('[value=Friday]')
+    p.select_option('#minutes','15')
+    assert '30 minutes' in p.inner_text('output')
+    p.click('[type=reset]')
+    assert 'Choose' in p.inner_text('output')
+    p.goto(base+'quiz.html')
+    p.click('#start')
+    for path in range(8):
+        for i in range(5):
+            if i==1:
+                p.click('#back')
+                assert p.locator('input:checked').count()==1
+                p.click('#next-btn')
+            p.locator('input').nth(path//2 if i==0 else path%2).check()
+            p.click('#next-btn')
+        assert p.locator('#results').is_visible()
+        link=urlparse(p.locator('#pick').get_attribute('href'))
+        assert link.path in targets and (not link.fragment or link.fragment in targets[link.path])
+        p.click('#restart')
+    browser.close()
+server.shutdown()
+assert not issues,issues
+print('Interaction checks passed')

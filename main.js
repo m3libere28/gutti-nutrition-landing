@@ -1,123 +1,23 @@
+import { events as EVENTS, upcomingEvents, registrationOpen } from './events.js';
+
 // main.js - Global Logic (Mobile Menu, Modals)
 document.addEventListener('DOMContentLoaded', () => {
 
     const PRACTICE_BETTER_BOOKINGS_URL = 'https://guttienutrition.practicebetter.io/#/693701654a4220bc75135fe0/bookings?step=services';
 
-    const renameFreeEnergyAuditToFreeNutritionQuiz = () => {
-        const fromText = 'Free Energy Audit';
-        const toText = 'Free Nutrition Quiz';
-        const fromTextRegex = /Free\s+Energy\s+Audit/g;
-
-        const textElements = document.querySelectorAll('a, button, span, div, p, h1, h2, h3, h4, h5, h6');
-        textElements.forEach((el) => {
-            const normalizedText = (el.textContent || '').replace(/\s+/g, ' ').trim();
-            if (el.childElementCount === 0 && normalizedText === fromText) {
-                el.textContent = toText;
-            }
-        });
-
-        const attrElements = document.querySelectorAll('[aria-label], [title], img[alt]');
-        attrElements.forEach((el) => {
-            ['aria-label', 'title', 'alt'].forEach((attr) => {
-                const val = el.getAttribute(attr);
-                if (val && fromTextRegex.test(val)) {
-                    el.setAttribute(attr, val.replace(fromTextRegex, toText));
-                }
-            });
-        });
-    };
-    renameFreeEnergyAuditToFreeNutritionQuiz();
-
-    // Preserve real mailto: links so visitors can contact Guttie directly.
-
-    const updateFooterLinks = () => {
-        const footer = document.querySelector('footer');
-        if (!footer) return;
-
-        const links = footer.querySelectorAll('a');
-        links.forEach((link) => {
-            const text = (link.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-            const href = (link.getAttribute('href') || '').trim();
-
-            const isClientPortal = text === 'client portal' || href === 'https://my.practicebetter.io/' || href === 'https://my.practicebetter.io';
-            if (isClientPortal) {
-                link.setAttribute('href', 'https://my.practicebetter.io/');
-                link.setAttribute('target', '_blank');
-                link.setAttribute('rel', 'noopener noreferrer');
-                const aria = link.getAttribute('aria-label');
-                if (aria && aria.toLowerCase().includes('client portal')) {
-                    link.setAttribute('aria-label', 'Open Practice Better client portal');
-                }
-            }
-
-            const isResources = href.endsWith('resources.html') || text === 'resources';
-            if (isResources) {
-                link.remove();
-            }
-        });
-    };
-    updateFooterLinks();
-
-    const removeResourcesNavLink = () => {
-        const selectors = [
-            '#navbar a.nav-link[href="resources.html"]',
-            '#navbar a.dropdown-item[href="resources.html"]',
-            '#mobile-menu a.mobile-nav-link[href="resources.html"]',
-        ];
-
-        const links = document.querySelectorAll(selectors.join(','));
-        links.forEach((link) => {
-            link.remove();
-        });
-    };
-    removeResourcesNavLink();
-
-    const addWorkshopsNavLink = () => {
-        const WORKSHOPS_HREF = 'workshops.html';
-
-        const path = (window.location.pathname || '').toLowerCase();
-        const isWorkshopsPage = path.endsWith('/workshops.html') || path.endsWith('workshops.html');
-
-        const desktopNav = document.querySelector('#navbar .nav-links');
-        if (desktopNav && !desktopNav.querySelector('a[href="#events-workshops"]') && !desktopNav.querySelector(`a.nav-link[href="${WORKSHOPS_HREF}"]`)) {
-            const link = document.createElement('a');
-            link.href = WORKSHOPS_HREF;
-            link.className = `nav-link${isWorkshopsPage ? ' active' : ''}`;
-            link.textContent = 'Workshops';
-
-            const cta = desktopNav.querySelector('a.btn');
-            if (cta) {
-                desktopNav.insertBefore(link, cta);
-            } else {
-                desktopNav.appendChild(link);
-            }
+    const registration = document.querySelector('[data-workshop]');
+    if (registration) {
+        const workshop = EVENTS.find(event => event.id === registration.dataset.workshop);
+        if (workshop && registrationOpen(workshop)) {
+            const checkout = document.createElement('a');
+            checkout.className = 'action';
+            checkout.href = workshop.checkout;
+            checkout.textContent = 'Register & Pay';
+            checkout.target = '_blank';
+            checkout.rel = 'noopener noreferrer';
+            registration.replaceChildren(checkout);
         }
-
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileMenu && !mobileMenu.querySelector('a[href="#events-workshops"]') && !mobileMenu.querySelector(`a.mobile-nav-link[href="${WORKSHOPS_HREF}"]`)) {
-            const link = document.createElement('a');
-            link.href = WORKSHOPS_HREF;
-            link.className = `mobile-nav-link${isWorkshopsPage ? ' active' : ''}`;
-            link.textContent = 'Workshops';
-
-            const quizLink = mobileMenu.querySelector('a.mobile-nav-link[href="quiz.html"]');
-            if (quizLink) {
-                mobileMenu.insertBefore(link, quizLink);
-            } else {
-                mobileMenu.appendChild(link);
-            }
-        }
-
-        if (isWorkshopsPage) {
-            document.querySelectorAll('#navbar a.nav-link.active').forEach((el) => {
-                if (el.getAttribute('href') !== WORKSHOPS_HREF) el.classList.remove('active');
-            });
-            document.querySelectorAll('#mobile-menu a.mobile-nav-link.active').forEach((el) => {
-                if (el.getAttribute('href') !== WORKSHOPS_HREF) el.classList.remove('active');
-            });
-        }
-    };
-    addWorkshopsNavLink();
+    }
 
     const initEventsAndWorkshops = () => {
         const calendarRoot = document.getElementById('events-calendar');
@@ -128,19 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const selectedRoot = document.getElementById('events-selected');
 
         if (!calendarRoot || !monthLabel || !prevBtn || !nextBtn || !listRoot || !selectedRoot) return;
-
-        const EVENTS = [
-            {
-                title: 'The Aligned Reset Workshop',
-                date: '2026-02-15',
-                time: '1:00 PM',
-                location: 'Virtual',
-                type: 'Workshop',
-                description: 'A grounded 3-hour virtual workshop to pause, recalibrate, and step into 2026 with clarity, intention, and support.',
-                ctaLabel: 'Register',
-                ctaUrl: 'workshops.html',
-            },
-        ];
 
         const pad2 = (n) => String(n).padStart(2, '0');
         const toKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
@@ -236,8 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
             viewDay.addEventListener('click', () => {
                 const d = parseLocalDate(ev.date);
                 currentMonth = new Date(d.getFullYear(), d.getMonth(), 1);
-                renderCalendar();
                 renderSelected(ev.date);
+                renderCalendar();
                 document.getElementById('events-workshops')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
             });
 
@@ -247,25 +134,24 @@ document.addEventListener('DOMContentLoaded', () => {
             card.appendChild(top);
             card.appendChild(title);
             if (ev.description) card.appendChild(desc);
-            if (!compact) card.appendChild(actions);
+            if (compact) {
+                cta.textContent = 'View details';
+                card.appendChild(cta);
+            } else {
+                card.appendChild(actions);
+            }
 
             return card;
         };
 
+        const upcoming = upcomingEvents(EVENTS);
         const renderUpcoming = () => {
-            const now = new Date();
-            const todayKey = toKey(now);
-
-            const upcoming = [...EVENTS]
-                .filter((ev) => ev.date >= todayKey)
-                .sort((a, b) => (a.date === b.date ? (a.time || '').localeCompare(b.time || '') : a.date.localeCompare(b.date)));
-
             listRoot.innerHTML = '';
 
             if (upcoming.length === 0) {
                 const empty = document.createElement('div');
                 empty.className = 'events-empty';
-                empty.textContent = 'New events coming soon.';
+                empty.textContent = 'No upcoming events are scheduled.';
                 listRoot.appendChild(empty);
                 return;
             }
@@ -300,31 +186,52 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (hasEvents) cell.classList.add('has-events');
                 if (key === selectedDateKey) cell.classList.add('selected');
 
-                cell.setAttribute('aria-label', hasEvents ? `View events for ${key}` : `No events for ${key}`);
+                const date = `${day} ${monthNames[d.getMonth()]} ${d.getFullYear()}`;
+                cell.setAttribute('aria-label', `${date}, ${hasEvents ? 'view events' : 'no events'}`);
+                if (key === toKey(new Date())) cell.setAttribute('aria-current', 'date');
                 cell.innerHTML = `<span class="events-day-num">${day}</span>${hasEvents ? '<span class="events-dot" aria-hidden="true"></span>' : ''}`;
 
+                cell.setAttribute('aria-pressed', String(key === selectedDateKey));
+                cell.tabIndex = key === selectedDateKey || (!selectedDateKey && day === 1) ? 0 : -1;
+                cell.addEventListener('keydown', event => {
+                    const offset = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -7, ArrowDown: 7 }[event.key];
+                    if (!offset) return;
+                    event.preventDefault();
+                    const dates = calendarRoot.querySelectorAll('button');
+                    const next = dates[day - 1 + offset];
+                    if (next) {
+                        cell.tabIndex = -1;
+                        next.tabIndex = 0;
+                        next.focus();
+                    }
+                });
                 cell.addEventListener('click', () => {
+                    calendarRoot.querySelector('button[tabindex="0"]').tabIndex = -1;
+                    cell.tabIndex = 0;
+                    calendarRoot.querySelector('.selected')?.setAttribute('aria-pressed', 'false');
+                    calendarRoot.querySelector('.selected')?.classList.remove('selected');
                     renderSelected(key);
-                    renderCalendar();
+                    cell.classList.add('selected');
+                    cell.setAttribute('aria-pressed', 'true');
                 });
 
                 calendarRoot.appendChild(cell);
             }
         };
 
-        prevBtn.addEventListener('click', () => {
-            currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1);
+        const changeMonth = delta => {
+            currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + delta, 1);
+            selectedRoot.replaceChildren();
+            selectedDateKey = null;
             renderCalendar();
-        });
+        };
 
-        nextBtn.addEventListener('click', () => {
-            currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1);
-            renderCalendar();
-        });
+        prevBtn.addEventListener('click', () => changeMonth(-1));
+        nextBtn.addEventListener('click', () => changeMonth(1));
 
         renderUpcoming();
 
-        const nextEvent = [...EVENTS].sort((a, b) => a.date.localeCompare(b.date))[0];
+        const nextEvent = upcoming[0];
         if (nextEvent && byDateKey[nextEvent.date]) {
             renderSelected(nextEvent.date);
             const d = parseLocalDate(nextEvent.date);
@@ -334,36 +241,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     initEventsAndWorkshops();
 
-    const navbar = document.getElementById('navbar');
-    if (navbar) {
-        const hero = document.querySelector('.hero');
-        const isHomePage = (() => {
-            const path = (window.location.pathname || '').toLowerCase();
-            return path === '/' || path.endsWith('/index.html');
-        })();
-
-        const getThreshold = () => {
-            if (!isHomePage) return 50;
-            if (!hero) return 50;
-            const threshold = hero.offsetHeight - navbar.offsetHeight;
-            return Number.isFinite(threshold) ? Math.max(0, threshold) : 50;
-        };
-
-        let threshold = getThreshold();
-        const updateNavbarScrolled = () => {
-            navbar.classList.toggle('scrolled', window.scrollY > threshold);
-        };
-
-        window.addEventListener('scroll', updateNavbarScrolled, { passive: true });
-        window.addEventListener('resize', () => {
-            threshold = getThreshold();
-            updateNavbarScrolled();
-        });
-        updateNavbarScrolled();
-    }
-
     const services = document.querySelector('details.dropdown');
     if (services) {
+        services.addEventListener('focusout', event => {
+            if (event.relatedTarget && !services.contains(event.relatedTarget)) services.open = false;
+        });
         document.addEventListener('click', event => {
             if (!services.contains(event.target)) services.open = false;
         });
@@ -387,7 +269,10 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.toggle('menu-open', open);
         };
         setOpen(false);
-        toggle.addEventListener('click', () => setOpen(menu.inert));
+        toggle.addEventListener('click', () => {
+            setOpen(menu.inert);
+            if (!menu.inert) menu.querySelector('a').focus();
+        });
         menu.addEventListener('click', event => {
             if (event.target.closest('a')) setOpen(false);
         });
@@ -405,111 +290,44 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Reveal Animations (Intersection Observer)
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px"
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-            }
+    const welcome = document.querySelector('#welcome');
+    if (welcome) {
+        const film = welcome.querySelector('video');
+        for (const button of document.querySelectorAll('[data-show-film]')) {
+            button.addEventListener('click', () => {
+                welcome.showModal();
+                film.play().catch(() => { /* Keep native controls available. */ });
+            });
+        }
+        welcome.addEventListener('close', () => {
+            film.pause();
+            film.currentTime = 0;
         });
-    }, observerOptions);
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // 4. Modal Logic (Privacy & Terms)
-    const privacyModal = document.getElementById("privacy-modal");
-    const privacyBtn = document.getElementById("privacy-link");
-    // Use robust selector for close buttons inside modals
-    const privacyClose = privacyModal ? privacyModal.querySelector('.close-btn') : null;
-
-    const termsModal = document.getElementById("terms-modal");
-    const termsBtn = document.getElementById("terms-link");
-    // Some pages use 'close-btn-terms', others might reuse 'close-btn'. Check both.
-    const termsClose = termsModal ? (termsModal.querySelector('.close-btn-terms') || termsModal.querySelector('.close-btn')) : null;
-
-    // Privacy Modal
-    if (privacyBtn && privacyModal) {
-        privacyBtn.onclick = function (e) {
-            e.preventDefault();
-            privacyModal.style.display = "block";
-        }
-    }
-    if (privacyClose && privacyModal) {
-        privacyClose.onclick = function () {
-            privacyModal.style.display = "none";
-        }
     }
 
-    // Terms Modal
-    if (termsBtn && termsModal) {
-        termsBtn.onclick = function (e) {
-            e.preventDefault();
-            termsModal.style.display = "block";
-        }
-    }
-    if (termsClose && termsModal) {
-        termsClose.onclick = function () {
-            termsModal.style.display = "none";
-        }
+    const dance = document.querySelector('#listen');
+    if (dance) {
+        const play = document.querySelector('.listen-play');
+        play.hidden = false;
+        play.addEventListener('click', () => {
+            dance.play().then(() => dance.focus()).catch(() => { play.hidden = true; });
+        });
+        dance.addEventListener('play', () => { play.hidden = true; });
     }
 
-    // Medical Disclaimer Modal
-    const disclaimerModal = document.getElementById("disclaimer-modal");
-    const disclaimerBtn = document.getElementById("disclaimer-link");
-    const disclaimerBtnFooter = document.getElementById("disclaimer-link-footer"); // if second link exists
-    const disclaimerClose = disclaimerModal ? (disclaimerModal.querySelector('.close-btn-disclaimer') || disclaimerModal.querySelector('.close-btn')) : null;
-
-    if (disclaimerModal) {
-        if (disclaimerBtn) {
-            disclaimerBtn.onclick = function (e) {
-                e.preventDefault();
-                disclaimerModal.style.display = "block";
-            }
-        }
-        if (disclaimerBtnFooter) {
-            disclaimerBtnFooter.onclick = function (e) {
-                e.preventDefault();
-                disclaimerModal.style.display = "block";
-            }
-        }
-        if (disclaimerClose) {
-            disclaimerClose.onclick = function () {
-                disclaimerModal.style.display = "none";
-            }
-        }
-    }
-
-    // Close on Outside Click (All Modals)
-    window.addEventListener('click', (event) => {
-        if (privacyModal && event.target == privacyModal) {
-            privacyModal.style.display = "none";
-        }
-        if (termsModal && event.target == termsModal) {
-            termsModal.style.display = "none";
-        }
-        if (disclaimerModal && event.target == disclaimerModal) {
-            disclaimerModal.style.display = "none";
-        }
+    document.querySelectorAll('[data-policy]').forEach(button => {
+        button.addEventListener('click', () => {
+            const dialog = document.getElementById(button.dataset.policy + '-modal');
+            dialog.showModal();
+            dialog.scrollTop = 0;
+        });
     });
-
-    // 5. Smooth Scroll for Anchor Links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            // Only if intended target exists on this page
-            const targetId = this.getAttribute('href');
-            if (targetId === '#' || anchor.classList.contains('skip')) return;
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                e.preventDefault();
-                targetElement.scrollIntoView({
-                    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-                });
-            }
+    document.querySelectorAll('dialog').forEach(dialog => {
+        dialog.addEventListener('click', event => {
+            if (event.target !== dialog) return;
+            const bounds = dialog.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
         });
     });
 });
