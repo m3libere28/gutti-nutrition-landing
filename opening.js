@@ -88,11 +88,15 @@ export function initOpening() {
         // Decode the selected picture sources together before starting the CSS timeline.
         // If the head timeout has already revealed the page, never cover it again.
         const current = ++request;
-        const deadline = setTimeout(() => {
+        // Automatic launches already have a first-paint timeout in the head.
+        const deadline = manual && setTimeout(() => {
             if (request === current) finish();
-        }, 2400);
+        }, 4200);
         try {
-            for (const img of images) img.loading = 'eager';
+            for (const img of images) {
+                img.fetchPriority = 'high';
+                img.loading = 'eager';
+            }
             await Promise.all(images.map(img => img.decode()));
             if (request !== current || (!manual && !root.classList.contains('opening-pending'))) return;
             if (document.hidden || document.querySelector('dialog[open]')) return;
@@ -133,5 +137,9 @@ export function initOpening() {
     window.addEventListener('pagehide', finish);
     reduced.addEventListener('change', () => { if (intro.open) finish(); });
     replay.addEventListener('click', () => start(true));
-    if (root.classList.contains('opening-pending')) start(false);
+    function launch() {
+        if (root.classList.contains('opening-pending')) start(false);
+    }
+    if (document.hidden) document.addEventListener('visibilitychange', launch, {once:true});
+    else launch();
 }

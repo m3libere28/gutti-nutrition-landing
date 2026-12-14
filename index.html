@@ -31,26 +31,44 @@
 }</script>
     <style>
         html { background:#fffbef; }
-        html.opening-pending { background:#fff5b8; }
+        html.opening-pending {
+            background:radial-gradient(ellipse at 50% 43%,#fffdef 9%,#fff5b8 51%,#ffdb86 98%) fixed;
+        }
+        html.opening-pending::before {
+            content:""; position:fixed; inset:0;
+            background:repeating-conic-gradient(from 6deg at 50% 44%, #fffef366 0 8deg, transparent 8deg 20deg);
+            mask-image:radial-gradient(ellipse at 50% 44%,transparent 18%,#000 85%);
+            transform:scale(1.6) rotate(-17deg);
+            animation:opening-light 1.4s ease-in-out infinite alternate;
+        }
+        @keyframes opening-light { from { opacity:.15; } }
         html.opening-pending body { visibility:hidden; }
     </style>
     <script>
         // Paint the opening background before deferred scripts, without blocking a failed load.
         if (!location.hash && window.HTMLDialogElement?.prototype.showModal) {
-            // The installed app already has a system launch screen. Keep the web intro
-            // available on request, including on installations with the previous start URL.
             const params = new URLSearchParams(location.search);
             const installed = params.get('launch') === 'app' || navigator.standalone ||
                 matchMedia('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen)').matches;
+            // Android can retain session storage across launches. A direct app entry
+            // should play again, but navigating home from another page should not.
+            const navigation = performance.getEntriesByType('navigation')[0]?.type;
+            const appEntry = installed && navigation !== 'back_forward' &&
+                (navigation === 'reload' || !document.referrer.startsWith(location.origin + '/'));
             let seen = false;
+            let disabled = false;
             try {
-                seen = sessionStorage.getItem('guttie-opening-v1') || localStorage.getItem('guttie-animation') === 'off';
+                disabled = localStorage.getItem('guttie-animation') === 'off';
+                seen = sessionStorage.getItem('guttie-opening-v1');
             } catch { /* Optional preference. */ }
             if (params.get('intro') === '1' ||
-                  (!installed && !seen && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-                   !navigator.connection?.saveData && !['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType))) {
+                  ((installed ? appEntry : !seen) && !disabled &&
+                   !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData)) {
                 document.documentElement.classList.add('opening-pending');
-                setTimeout(() => document.documentElement.classList.remove('opening-pending'), 2400);
+                // A background launch must not use up the loading budget before first view.
+                const armTimeout = () => setTimeout(() => document.documentElement.classList.remove('opening-pending'), 4200);
+                if (document.hidden) document.addEventListener('visibilitychange', armTimeout, {once:true});
+                else armTimeout();
             }
         }
     </script>
