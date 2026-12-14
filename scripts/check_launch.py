@@ -1,6 +1,7 @@
 """Verify first paint and fallback for cold starts in phone browser contexts."""
 import asyncio
 import os
+from urllib.parse import urljoin
 from playwright.async_api import async_playwright
 
 base = os.environ.get('SITE_URL', 'http://127.0.0.1:4186/').rstrip('/') + '/'
@@ -27,7 +28,6 @@ async def check(browser, device, scenario):
 
     await p.route('**/*', route)
     await p.add_init_script("""
-        Object.defineProperty(navigator, 'standalone', {value:true});
         window.launches = [];
         const show = HTMLDialogElement.prototype.showModal;
         HTMLDialogElement.prototype.showModal = function () {
@@ -58,6 +58,45 @@ async def check(browser, device, scenario):
         await p.close()
 
 
+async def check_installed(browser, device, mode):
+    p = await browser.new_page(**device)
+    p.set_default_timeout(6500)
+    requests = []
+    p.on('request', lambda request: requests.append(request.url))
+    await p.route('https://**/*', lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
+    if mode == 'standalone':
+        # Simulate the installed display mode for an older installation that opens /.
+        await p.add_init_script("""
+            const media = window.matchMedia.bind(window);
+            window.matchMedia = q => q.includes('display-mode: standalone') ? media('all') : media(q);
+        """)
+    elif mode == 'ios':
+        await p.add_init_script("Object.defineProperty(navigator, 'standalone', {value:true})")
+    manifest = await (await p.request.get(base + 'manifest.json')).json()
+    assert manifest['id'] == '/' and manifest['scope'] == '/'
+    assert {i['purpose'] for i in manifest['icons']} == {'any', 'maskable'}
+    try:
+        start = urljoin(base, manifest['start_url']) if mode == 'manifest' else base
+        await p.goto(start)
+        await p.wait_for_selector('.founder', state='visible')
+        await p.wait_for_timeout(400)
+        assert not await p.locator('#opening').is_visible()
+        assert not await p.locator('.opening-pending,.intro-active').count()
+        assert not any('letter-' in url or 'splash.mp4' in url for url in requests)
+        assert await p.evaluate("""async icons => (await Promise.all(icons.map(async icon => {
+            const img = new Image();
+            img.src = icon.src;
+            await img.decode();
+            return img.naturalWidth + 'x' + img.naturalHeight === icon.sizes;
+        }))).every(Boolean)""", manifest['icons'])
+        await p.tap('.replay-opening')
+        await p.wait_for_selector('#opening[open]')
+        await p.tap('.opening-skip')
+        await p.wait_for_selector('#opening', state='hidden')
+    finally:
+        await p.close()
+
+
 async def main():
     async with async_playwright() as pw:
         for engine, name in [(pw.webkit, 'iPhone 13'), (pw.chromium, 'Pixel 5')]:
@@ -65,6 +104,9 @@ async def main():
             await asyncio.gather(*(check(browser, pw.devices[name], scenario)
                                    for scenario in ('delayed', 'missing', 'stalled')))
             print(name, 'passed delayed, missing and stalled artwork checks', flush=True)
+            for mode in ('manifest', 'ios' if engine.name == 'webkit' else 'standalone'):
+                await check_installed(browser, pw.devices[name], mode)
+                print(name, mode, 'passed single launch, icons and replay', flush=True)
             await browser.close()
 
 
