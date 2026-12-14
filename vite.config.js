@@ -2,12 +2,12 @@ import { defineConfig } from 'vite'
 import { readdirSync, readFileSync } from 'node:fs'
 import { basename, resolve } from 'path'
 
-// Emit the phone source before the fallback so the browser downloads only one.
+// The compact images also fit the narrower columns on tablets.
 const phoneImages = new Set(readdirSync(resolve(__dirname, 'assets/phone')))
 function responsiveImages(html) {
   return html.replace(/<img\b[^>]*\bsrc="assets\/[\w-]+\/([\w-]+\.webp)"[^>]*>/g, (img, file) => {
     if (!phoneImages.has(file)) return img
-    return `<picture class="responsive"><source media="(max-width: 600px)" srcset="assets/phone/${file}">${img}</picture>`
+    return `<picture class="responsive"><source media="(max-width: 1024px)" srcset="assets/phone/${file}">${img}</picture>`
   })
 }
 

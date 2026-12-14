@@ -230,3 +230,36 @@
     .mini-scene { width:62px; }
     .topic strong { font-size:1.28rem; }
 }
+@media (min-width:600px) and (max-width:760px) {
+    .layout { grid-template-columns:1fr 1fr; width:calc(100% - 48px); gap:0; text-align:left; }
+    .intro h1 { font-size:7.8vw; }
+    .intro .kicker { font-size:.65rem; letter-spacing:.075em; }
+    .intro .kicker::before { display:none; }
+    .intro-deck { margin-inline:0; text-wrap:pretty; }
+    .intro .actions { justify-content:flex-start; gap:12px; }
+    .intro .actions a { font-size:.9rem; }
+    .intro .actions .action { padding-inline:15px; }
+    .sun { width:100%; }
+    .meet-guttie { right:4%; bottom:0; }
+    .meet-guttie .actor { width:82%; }
+    .topics .crew span { font-size:.86rem; padding-inline:10px; }
+    .home .library { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 24px; }
+    .shelf .guide-card:first-child { grid-column:span 2; }
+    .shelf .guide-card:first-child .tile { aspect-ratio:2.1; }
+    .shelf .guide-card:first-child h3 { font-size:2rem; }
+    .topics .two { grid-template-columns: .85fr 1.15fr; gap:22px; }
+    .topics .topic { gap:12px; }
+    .topic strong { font-size:1.25rem; }
+    .mini-scene { width:64px; }
+}
+@media (min-width:761px) and (max-width:980px) {
+    .meet-guttie { right:5%; bottom:7%; }
+    .meet-guttie span { padding:10px 12px; }
+    .intro-deck { max-width:32ch; margin-right:12px; }
+    .topics .two { gap:32px; }
+    .topic { gap:14px; }
+}
+.byline img { flex:none; }
+@media (pointer:coarse) {
+    .replay-opening,.meet-guttie span { min-height:44px; }
+}

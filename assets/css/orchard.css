@@ -149,3 +149,39 @@ footer .foot-grid { padding-bottom:0; }
 @media (max-width:350px) {
     .nav-content .brand span { display:block; }
 }
+
+/* Keep navigation and guide links within reach in portrait and landscape. */
+@media (min-width:600px) and (max-width:1024px) {
+    .mobile-menu-overlay.open {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        align-content:start;
+        gap:0 28px;
+        overscroll-behavior:contain;
+    }
+    .mobile-nav-link { padding:16px 8px; }
+    .mobile-nav-link:last-child { grid-column:1 / -1; }
+    .quiz { min-height:clamp(480px,58svh,690px); }
+    .quiz:has(#questions:not([hidden])) { grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:28px; }
+    .quiz:has(#questions:not([hidden])) .guide-art { display:grid; width:100%; }
+    .guide-card.featured { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
+    .guide-card.featured h3 { font-size:clamp(1.7rem,4vw,2.4rem); }
+    .resources .library { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:600px) and (max-width:900px) {
+    .reading .contents { display:grid; grid-template-columns:1fr 1fr; column-gap:26px; }
+    .reading .contents strong { grid-column:1/-1; }
+    .reading .contents a { padding-block:14px; }
+    .reading .prose { width:100%; margin-inline:auto; }
+}
+@media (pointer:coarse) {
+    .mobile-nav-link,.nav-link,.dropdown-item,.contents a,.listen-play { min-height:44px; }
+    .site-links .nav-link { display:flex; align-items:center; }
+    .mobile-menu-btn,#motion-switch,.audio-toggle { width:44px; height:44px; flex:none; }
+    .scenery .actions a,.intro .actions a { display:inline-flex; align-items:center; min-height:44px; }
+}
+@media (pointer:coarse) and (min-width:1025px) and (max-width:1200px) {
+    .nav-content { width:calc(100% - 48px); }
+    .site-links { gap:16px; }
+    .nav-content .brand { font-size:1.24rem; }
+}

@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         mascots=p.locator('.guide-art img[data-motion],.portrait img[data-motion],.tile img,.duo img,.meet-guttie img,.coach img[data-motion],.crew img,.mini-scene [data-motion],.next-story [data-motion],.sign-off img')
         for src,name,small in mascots.evaluate_all("imgs=>imgs.map(i=>[i.src,i.dataset.motion,!!i.closest('.tile,.mini-scene,.next-story,.meet-guttie')])"):
             assert name and f'/{name}-hero-' in src and src.endswith('.webp'),(path,src)
-            for suffix in (['','-small'] if small else ['']):
+            for suffix in (['','-small','-touch'] if small else ['','-touch']):
                 file=Path('assets/motion') / f'{name}{suffix}.webp'
                 with file.open('rb') as asset:
                     assert b'ANIM' in asset.read(100),file
