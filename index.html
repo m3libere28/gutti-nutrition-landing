@@ -57,15 +57,16 @@
                 seen = sessionStorage.getItem('guttie-opening-v1') || localStorage.getItem('guttie-animation') === 'off';
             } catch { /* Optional preference. */ }
             if (new URLSearchParams(location.search).get('intro') === '1' ||
-                (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData)) {
+                  (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+                   !navigator.connection?.saveData && !['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType))) {
                 document.documentElement.classList.add('opening-pending');
                 setTimeout(() => document.documentElement.classList.remove('opening-pending'), 1600);
             }
         }
     </script>
-  <script type="module" crossorigin src="/assets/main-CdZCO3g-.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-CKd3Dq3p.css">
-  <link rel="stylesheet" crossorigin href="/assets/main-DkYga32Y.css">
+  <script type="module" crossorigin src="/assets/main-BKu1sXo8.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-DlTLxuBP.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-DnQvFwz4.css">
 </head>
 <body class="site home">
 <template id="opening-art">
@@ -83,13 +84,13 @@
                 <path d="M1460 646C1296 657 1396 778 1199 817Q1112 837 1102 934" stroke="#d3f684" stroke-width="7"/>
             </svg>
             <div class="harvest">
-                <img class="orange" src="/assets/orange-ZYlMm5wh.webp" alt="">
-                <img class="berry" src="/assets/berry-wkp2y2I7.webp" alt="">
-                <img class="blue" src="/assets/blue-SXKd1ymT.webp" alt="">
-                <img class="grapefruit" src="/assets/grapefruit-Bk7sz1XL.webp" alt="">
-                <img class="leaf-left" src="/assets/leaf-Bqddg2HS.webp" alt="">
-                <img class="leaf-right" src="/assets/leaf-Bqddg2HS.webp" alt="">
-                <img class="blue-small" src="/assets/blue-SXKd1ymT.webp" alt="">
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/orange-CjERejER.webp"><img class="orange" src="/assets/orange-ZYlMm5wh.webp" alt=""></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/berry-DGpRFekd.webp"><img class="berry" src="/assets/berry-wkp2y2I7.webp" alt=""></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/blue-kCfht055.webp"><img class="blue" src="/assets/blue-SXKd1ymT.webp" alt=""></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/grapefruit-h2us-1Bv.webp"><img class="grapefruit" src="/assets/grapefruit-Bk7sz1XL.webp" alt=""></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/leaf-DB7Oh3RH.webp"><img class="leaf-left" src="/assets/leaf-Bqddg2HS.webp" alt=""></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/leaf-DB7Oh3RH.webp"><img class="leaf-right" src="/assets/leaf-Bqddg2HS.webp" alt=""></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/blue-kCfht055.webp"><img class="blue-small" src="/assets/blue-SXKd1ymT.webp" alt=""></picture>
             </div>
             <svg class="doodles" viewBox="0 0 1400 850" preserveAspectRatio="none" fill="none" stroke="#fffdf3" stroke-width="6" stroke-linecap="round">
                 <path pathLength="1" d="M-8 500C66 501 186 351 158 333S78 461 261 396"/>
@@ -102,12 +103,12 @@
                     <path pathLength="1" d="M21 43L9 16M45 40L55 7M65 58L93 44"/>
                 </svg>
                 <div class="gold">
-                <img src="/assets/letter-0-BcynBlYu.webp" width="567" height="750" alt="" style="left:1.57%;top:39.04%;width:31.85%;--n:0">
-                <img src="/assets/letter-1--7eVDU3X.webp" width="344" height="496" alt="" style="left:28.37%;top:52.42%;width:19.33%;--n:1">
-                <img src="/assets/letter-2-I9P5q6Xy.webp" width="291" height="613" alt="" style="left:45.28%;top:45.34%;width:16.35%;--n:2">
-                <img src="/assets/letter-3-Dsrj3Sl7.webp" width="314" height="645" alt="" style="left:54.78%;top:43.76%;width:17.64%;--n:3">
-                <img src="/assets/letter-4-D7ZTZUnd.webp" width="229" height="632" alt="" style="left:67.36%;top:44.33%;width:12.87%;--n:4">
-                <img src="/assets/letter-5-Brre89ex.webp" width="392" height="544" alt="" style="left:76.46%;top:49.94%;width:22.02%;--n:5">
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/letter-0-9AOncbJD.webp"><img src="/assets/letter-0-BcynBlYu.webp" width="567" height="750" alt="" style="left:1.57%;top:39.04%;width:31.85%;--n:0"></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/letter-1-Dq08HArA.webp"><img src="/assets/letter-1--7eVDU3X.webp" width="344" height="496" alt="" style="left:28.37%;top:52.42%;width:19.33%;--n:1"></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/letter-2-BAoXNYY4.webp"><img src="/assets/letter-2-I9P5q6Xy.webp" width="291" height="613" alt="" style="left:45.28%;top:45.34%;width:16.35%;--n:2"></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/letter-3-DZA-ZmgF.webp"><img src="/assets/letter-3-Dsrj3Sl7.webp" width="314" height="645" alt="" style="left:54.78%;top:43.76%;width:17.64%;--n:3"></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/letter-4-CNKa-XtU.webp"><img src="/assets/letter-4-D7ZTZUnd.webp" width="229" height="632" alt="" style="left:67.36%;top:44.33%;width:12.87%;--n:4"></picture>
+                <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/letter-5-Duaz_Cnb.webp"><img src="/assets/letter-5-Brre89ex.webp" width="392" height="544" alt="" style="left:76.46%;top:49.94%;width:22.02%;--n:5"></picture>
                 </div>
                 <svg class="nutrition" viewBox="0 0 620 175" overflow="visible">
                     <defs>
@@ -205,7 +206,7 @@
         <div class="headline">
             <p class="kicker">Nutrition, movement &amp; family life</p>
             <h1>Eat well.<br><em>Move more.</em><br><span class="gel">
-            <img src="/assets/feel-good-CLnggIlZ.webp" width="2100" height="626" alt="Feel good."></span></h1>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/feel-good-BhghRbXj.webp"><img src="/assets/feel-good-CLnggIlZ.webp" width="2100" height="626" alt="Feel good."></picture></span></h1>
             <p class="intro-deck">Join registered dietitian Emily Torres-Medaglia for workshops and free guides on food, fitness and feeding a family.</p>
             <div class="actions"><a class="action" href="resources.html">Find a guide <span aria-hidden="true">→</span></a><a href="#events-workshops">Workshops <span aria-hidden="true">↓</span></a></div>
         </div>
@@ -214,11 +215,11 @@
 <path d="M75 503C-68 483 96 290 261 194C444 83 700 20 605 195C572 263 445 284 490 222C519 181 593 261 554 349" stroke-width="4"/>
 <path d="M83 176l-26 -21M106 145l-15 -32M136 130l-3 -32 M550 484l22 10m-38 15l14 20" stroke-width="9"/>
 <path d="M574 295Q575 330 613 330Q576 331 574 366Q570 331 536 330Q570 328 574 295ZM129 525Q129 548 152 548Q129 549 129 571Q128 548 106 548Q128 547 129 525Z" fill="currentColor" stroke-width="3"/></svg>
-            <img class="founder" src="/assets/emily-BgKCehgu.webp" width="890" height="1024" fetchpriority="high" alt="Emily Torres-Medaglia, registered dietitian nutritionist">
-            <img class="fruit citrus-round" src="/assets/orange-ZYlMm5wh.webp" width="600" height="600" alt="">
-            <img class="fruit leaf" src="/assets/leaf-Bqddg2HS.webp" width="600" height="600" alt="">
-            <img class="fruit blueberry" src="/assets/blue-SXKd1ymT.webp" width="600" height="600" alt="">
-            <img class="fruit strawberry" src="/assets/berry-wkp2y2I7.webp" width="600" height="600" alt="">
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/emily-DcEqoHYU.webp"><img class="founder" src="/assets/emily-BgKCehgu.webp" width="890" height="1024" fetchpriority="high" alt="Emily Torres-Medaglia, registered dietitian nutritionist"></picture>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/orange-CjERejER.webp"><img class="fruit citrus-round" src="/assets/orange-ZYlMm5wh.webp" width="600" height="600" alt=""></picture>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/leaf-DB7Oh3RH.webp"><img class="fruit leaf" src="/assets/leaf-Bqddg2HS.webp" width="600" height="600" alt=""></picture>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/blue-kCfht055.webp"><img class="fruit blueberry" src="/assets/blue-SXKd1ymT.webp" width="600" height="600" alt=""></picture>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/berry-DGpRFekd.webp"><img class="fruit strawberry" src="/assets/berry-wkp2y2I7.webp" width="600" height="600" alt=""></picture>
             <button type="button" class="meet-guttie" data-show-film aria-haspopup="dialog" aria-label="Play Meet the Gutties with sound"><img class="actor" data-motion="wave" src="/assets/wave-hero-CIyJ8pFu.webp" height="640" width="640" alt=""><span><b aria-hidden="true">▶</b> Meet the Gutties</span></button>
         </figure>
     </div>
@@ -233,21 +234,21 @@
     <div class="library">
         <a class="guide-card" href="blog-bloating.html">
             <div class="cover"><div class="tile"><img data-motion="spaghetti" src="/assets/spaghetti-hero-CvDO55hN.webp" alt="" width="640" height="640" loading="lazy"></div>
-            <img src="/assets/pasta-Wl0svCPd.webp" width="1000" height="750" loading="lazy" alt="" class="cover-photo"></div>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/pasta-CqaeQMXS.webp"><img src="/assets/pasta-Wl0svCPd.webp" width="1000" height="750" loading="lazy" alt="" class="cover-photo"></picture></div>
             <small>Digestive health</small>
             <h3>Why do I feel bloated after eating?</h3>
             <p>A tight waistband can have several explanations. The timing and the other symptoms you notice can help you decide what to ask next.</p>
         </a>
         <a class="guide-card" href="blog-pediatric.html">
             <div class="cover"><div class="tile"><img data-motion="jump" src="/assets/jump-hero-CFqh4UhE.webp" alt="" width="640" height="640" loading="lazy"></div>
-            <img src="/assets/family-kitchen-YbaTHnA3.webp" width="1000" height="750" loading="lazy" alt="" class="cover-photo"></div>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/family-kitchen-DNhk4T0e.webp"><img src="/assets/family-kitchen-YbaTHnA3.webp" width="1000" height="750" loading="lazy" alt="" class="cover-photo"></picture></div>
             <small>Family meals</small>
             <h3>When a child says “no” to dinner</h3>
             <p>A familiar food, a small change and permission to pass can make the table a more comfortable place to explore.</p>
         </a>
         <a class="guide-card" href="blog-fourth-trimester.html">
             <div class="cover"><div class="tile"><img data-motion="cradle" src="/assets/cradle-hero-D2biJXEu.webp" alt="" width="640" height="640" loading="lazy"></div>
-            <img src="/assets/salad-Bm0vsC3p.webp" width="1000" height="750" loading="lazy" alt="" class="cover-photo"></div>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/salad-BXAuV_8M.webp"><img src="/assets/salad-Bm0vsC3p.webp" width="1000" height="750" loading="lazy" alt="" class="cover-photo"></picture></div>
             <small>Postpartum</small>
             <h3>Eating in the fourth trimester</h3>
             <p>A practical guide to feeding yourself after birth, from stocking the freezer to talking about supplements and mood.</p>
@@ -257,9 +258,9 @@
 </section>
 <section id="events-workshops" class="band">
         <div class="gathering">
-            <img src="/assets/together-DtGTAPO1.webp" width="1000" height="750" loading="lazy" alt="" class="story-photo">
-            <img src="/assets/citrus-D67wkjo8.webp" width="1000" height="750" loading="lazy" alt="" class="story-photo">
-            <img src="/assets/notes-DW7tqxha.webp" width="1000" height="750" loading="lazy" alt="" class="story-photo"></div>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/together-BmGWwSiP.webp"><img src="/assets/together-DtGTAPO1.webp" width="1000" height="750" loading="lazy" alt="" class="story-photo"></picture>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/citrus-DJimS6_e.webp"><img src="/assets/citrus-D67wkjo8.webp" width="1000" height="750" loading="lazy" alt="" class="story-photo"></picture>
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/notes-BApiQkSn.webp"><img src="/assets/notes-DW7tqxha.webp" width="1000" height="750" loading="lazy" alt="" class="story-photo"></picture></div>
         <div class="site-width">
             <div class="events-grid">
                 <div class="schedule">
@@ -282,9 +283,9 @@
                             <svg viewBox="0 0 160 240" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round">
                                 <path d="M170 8C61 23 37 108 80 94S91 8 26 104S111 261 168 178"/>
                             </svg>
-                            <img src="/assets/orange-ZYlMm5wh.webp" alt="" loading="lazy">
-                            <img src="/assets/leaf-Bqddg2HS.webp" alt="" loading="lazy">
-                            <img src="/assets/blue-SXKd1ymT.webp" alt="" loading="lazy">
+                            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/orange-CjERejER.webp"><img src="/assets/orange-ZYlMm5wh.webp" alt="" loading="lazy"></picture>
+                            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/leaf-DB7Oh3RH.webp"><img src="/assets/leaf-Bqddg2HS.webp" alt="" loading="lazy"></picture>
+                            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/blue-kCfht055.webp"><img src="/assets/blue-SXKd1ymT.webp" alt="" loading="lazy"></picture>
                         </div>
                     </a>
                     <details class="schedule-dates" hidden>
@@ -321,7 +322,7 @@
     <figure class="coach">
         <div class="field-notes">
             <img src="/assets/herbs-LbtwUErM.webp" class="fruit sprig" width="640" height="640" loading="lazy" alt="">
-            <img src="/assets/emily-studio-DXRxpPVo.webp" width="890" height="1024" loading="lazy" alt="Emily Torres-Medaglia" class="story-photo">
+            <picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/emily-studio-Claj4Obj.webp"><img src="/assets/emily-studio-DXRxpPVo.webp" width="890" height="1024" loading="lazy" alt="Emily Torres-Medaglia" class="story-photo"></picture>
         <img data-motion="strength" src="/assets/strength-hero-Ad-jJdKN.webp" alt="" width="1080" height="1080" loading="lazy">
         </div>
         <figcaption><a href="blog-movement.html#planner">Try the weekly movement planner →</a></figcaption>
@@ -387,7 +388,7 @@
     </div>
 </section>
 <section id="process" class="site-width two reading-more">
-    <div><p class="kicker">Individual support</p><h2>How it works</h2><a href="#about" class="byline"><img src="/assets/emily-BgKCehgu.webp" alt="" width="75" height="75" loading="lazy">Meet Emily Torres-Medaglia, RDN →</a></div>
+    <div><p class="kicker">Individual support</p><h2>How it works</h2><a href="#about" class="byline"><picture class="responsive"><source media="(max-width: 600px)" srcset="/assets/emily-DcEqoHYU.webp"><img src="/assets/emily-BgKCehgu.webp" alt="" width="75" height="75" loading="lazy"></picture>Meet Emily Torres-Medaglia, RDN →</a></div>
     <ol class="steps">
         <li><h3>Talk with Emily</h3><p>Share what you’re looking for and ask about availability.</p></li>
         <li><h3>Prepare for your visit</h3><p>Check Practice Better for intake forms before your appointment.</p></li>
