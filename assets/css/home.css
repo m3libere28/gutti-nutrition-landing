@@ -160,7 +160,7 @@
 .gathering picture:first-child .story-photo { object-position:50% 42%; }
 .field-notes { position:relative; }
 .field-notes .sprig { width:26%; left:1%; top:1%; transform:rotate(-30deg); }
-.field-notes .story-photo { height:auto; aspect-ratio:1.06; border-radius:50% 50% 12% 12%; object-position:45% center; }
+.field-notes .story-photo { height:auto; aspect-ratio:1.06; border-radius:50% 50% 12% 12%; object-position:center top; }
 .field-notes img[data-motion] { position:absolute; width:46%; height:auto; bottom:-8%; right:-10%; filter:drop-shadow(1px 9px 6px #2618024a); }
 .profile .coach figcaption { margin-top:38px; }
 .profile p:not(.kicker) { max-width:52ch; }
