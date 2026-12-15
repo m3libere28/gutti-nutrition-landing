@@ -56,7 +56,8 @@ with sync_playwright() as pw:
         for href in p.locator('a').evaluate_all('list=>list.map(x=>x.href)'):
             if href.startswith(base):links.add(href)
         assert p.locator('a[href^="mailto:"]').count()
-        assert p.locator('a[href="https://my.practicebetter.io/"]').count()
+        assert not p.locator('a[href*="my.practicebetter.io"]').count(), path
+        assert not p.get_by_text('Client Portal', exact=False).count(), path
         assert not p.locator('a[href*="buy.stripe"]').count()
         for w in [1440,1025,768,390,320]:
             p.set_viewport_size(dict(width=w,height=900))
