@@ -209,38 +209,7 @@ body.menu-open, body:has(dialog[open]) { overflow: hidden; }
 .takeaway { background: #ffe4b2; padding: clamp(22px,4vw,40px); border-radius: 20px; }
 .prose .sources { margin-block: 40px; }
 .planner { padding: clamp(18px,3vw,40px); border-radius: 28px; background: var(--sage); }
-#week { font-weight: 700; }
-#week fieldset { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 24px 0; min-width: 0; }
-#week legend { padding: 0 0 10px; }
-#week fieldset label, #minutes {
-    background: var(--paper);
-    padding: 8px 10px;
-    border: 1px solid var(--leaf);
-    border-radius: 12px;
-    cursor: pointer;
-    font: inherit;
-    color: inherit;
-}
-#week fieldset label { display: flex; gap: 6px; align-items: center; }
-#week label:has(:checked) { background: var(--citrus); }
-#week input { margin: 0; accent-color: var(--ink); width: 16px; height: 16px; }
-#minutes { margin-left: 8px; }
-#week output { display: block; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 20px; }
-.plan-controls { display:flex; gap:12px 22px; align-items:center; flex-wrap:wrap; margin-top:18px; }
-#week button[type=reset] { text-decoration: underline; text-underline-offset: .25em; padding-block: 9px; }
-.plan-sheet { display:none; }
-@media print {
-    body.print-plan > :not(.plan-sheet) { display:none !important; }
-    body.print-plan .plan-sheet { display:block; font-size:12pt; }
-    .sheet-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:18pt; }
-    .sheet-heading h2 { font-size:34pt; margin-bottom:10pt; }
-    .plan-sheet table { width:100%; border-collapse:collapse; text-align:left; margin:16pt 0 24pt; }
-    .plan-sheet :is(th,td) { padding:6pt; border-bottom:1px solid #91a799; }
-    .plan-sheet th:nth-child(3) { width:50%; }
-    .plan-sheet td { height:39pt; }
-    .plan-sheet td:last-child::before { content:''; display:block; width:12pt; height:12pt; border:1px solid; }
-    .note-lines { border-block:1px solid #91a799; height:28pt; margin:26pt 0 16pt; }
-}
+.planner .action { margin-top: 20px; }
 .sources ul { list-style: none; }
 .sources li { padding: 12px 0; border-top: 1px solid var(--line); }
 .sources a { font-size: 1rem; }

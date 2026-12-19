@@ -13,7 +13,7 @@ function filter() {
     const words = normalize(search.value).split(' ');
     let matches = 0;
     for (const {card, text} of entries) {
-        card.hidden = (topic !== 'all' && card.dataset.topic !== topic) ||
+        card.hidden = (topic !== 'all' && !card.dataset.topic.split(' ').includes(topic)) ||
             !words.every(word => text.includes(word));
         if (!card.hidden) matches++;
     }

@@ -21,6 +21,7 @@ export default defineConfig({
         const page = basename(filename)
         const document = html.replace(/<!-- include:(navigation|head|footer|policies) -->/g, (_, name) => {
           let fragment = readFileSync(resolve(__dirname, 'partials', name + '.html'), 'utf8')
+          if (page === 'planner.html' && name === 'head') fragment = fragment.split('<!-- Google tag')[0]
           if (page === 'index.html') fragment = fragment.replaceAll('index.html#', '#')
           return fragment.replaceAll('href="' + page + '"', 'aria-current="page" href="' + page + '"')
         })
@@ -39,6 +40,7 @@ export default defineConfig({
         wellnessCoaching: resolve(__dirname, 'wellness-coaching.html'),
         workshops: resolve(__dirname, 'workshops.html'),
         resources: resolve(__dirname, 'resources.html'),
+        planner: resolve(__dirname, 'planner.html'),
         blogTemplate: resolve(__dirname, 'blog-template.html'),
         check: resolve(__dirname, 'check.html'),
         checkStatus: resolve(__dirname, 'check_status.html'),
